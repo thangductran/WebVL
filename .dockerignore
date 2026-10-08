@@ -1,0 +1,14 @@
+# Không đưa vào ảnh Docker: thư viện/bản build của máy Windows, bí mật, dữ liệu (gắn riêng vào /data), tài liệu và file lớn không cần
+node_modules
+.next
+.env
+.env.*
+storage
+prisma/dev.db
+prisma/dev.db-journal
+Ngọc Xinh Studio
+*.mp4
+plans
+docs
+tsconfig.tsbuildinfo
+*.tar.gz

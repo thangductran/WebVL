@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  /// VIEWER | ADMIN
+  role         String   @default("VIEWER")
+  createdAt    DateTime @default(now())
+}
+
+model Album {
+  id           String   @id @default(cuid())
+  /// slug trong lib/categories.ts: anh-cuoi | make-up | concept; "invitation" = ảnh riêng của một thiệp cưới (không hiện công khai)
+  category     String
+  slug         String
+  title        String
+  description  String?
+  coverPhotoId String?
+  /// upload | facebook | import
+  source       String   @default("upload")
+  /// "fb:<album id>" (Facebook) hoặc "import:<hạng mục>:<tên>" (npm run import) – dùng để không tạo trùng
+  externalId   String?  @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  photos       Photo[]
+
+  @@unique([category, slug])
+  @@index([category, createdAt])
+}
+
+model Photo {
+  /// UUID, cũng là tên thư mục chứa các bản resize trong STORAGE_DIR
+  id          String   @id
+  albumId     String
+  album       Album    @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  position    Int
+  width       Int
+  height      Int
+  blurDataUrl String
+  externalId  String?  @unique
+  createdAt   DateTime @default(now())
+
+  @@index([albumId, position])
+}
+
+/// Thiệp cưới online – admin tạo, khách xem tại /thiep/<slug>
+model Invitation {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  /// minimal | traditional | floral (lib/invitation.ts)
+  template      String   @default("minimal")
+  /// Màu nhấn tuỳ chỉnh (#rrggbb); null = màu mặc định của mẫu
+  accent        String?
+  published     Boolean  @default(false)
+  groomName     String
+  brideName     String
+  /// Nhiều dòng: tên bố mẹ, địa chỉ nhà trai / nhà gái
+  groomFamily   String   @default("")
+  brideFamily   String   @default("")
+  message       String   @default("")
+  /// JSON: [{ title, date: "YYYY-MM-DD", time: "HH:mm", lunar, venue, address, mapUrl }] – giờ Việt Nam
+  events        String   @default("[]")
+  /// Album (category "invitation") chứa ảnh của thiệp
+  albumId       String   @unique
+  /// Tên file nhạc trong STORAGE_DIR/music
+  musicFile     String?
+  rsvpEnabled   Boolean  @default(true)
+  wishesEnabled Boolean  @default(true)
+  /// Hiệu ứng rơi (cánh hoa / lá / kim tuyến / tim) trên thiệp
+  particles     Boolean  @default(true)
+  /// JSON hiệu ứng: { opening, particle, hero, names } – xem parseEffects trong lib/invitation.ts
+  effects       String   @default("{}")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  rsvps         Rsvp[]
+  wishes        Wish[]
+}
+
+/// Xác nhận tham dự
+model Rsvp {
+  id           String     @id @default(cuid())
+  invitationId String
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  name         String
+  phone        String     @default("")
+  attending    Boolean
+  guests       Int        @default(1)
+  /// groom | bride | "" – khách của nhà trai hay nhà gái
+  side         String     @default("")
+  note         String     @default("")
+  createdAt    DateTime   @default(now())
+
+  @@index([invitationId, createdAt])
+}
+
+/// Sổ lời chúc
+model Wish {
+  id           String     @id @default(cuid())
+  invitationId String
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  name         String
+  message      String
+  hidden       Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+
+  @@index([invitationId, createdAt])
+}
+
+/// Cấu hình dạng khoá – giá trị (vd. nhắc dọn thiệp cũ)
+model Setting {
+  key   String @id
+  value String
+}
