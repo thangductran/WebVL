@@ -37,8 +37,9 @@ export function EventCalendar({ event }: { event: InvitationEvent }) {
   );
 }
 
-/** Chỉ tính sau khi đã hiển thị ở trình duyệt – tránh lệch giờ server/client (hydration) */
-function Countdown({ target }: { target: number | null }) {
+/** Đếm ngược tới thời điểm sự kiện. Chỉ tính sau khi đã hiển thị ở trình duyệt – tránh lệch giờ server/client (hydration).
+ *  className: khung bao (mặc định = kiểu trong lịch của mẫu cũ) – mẫu thư viện mới đặt kiểu riêng */
+export function Countdown({ target, className = "mt-6 border-t border-inv-accent/15 pt-6" }: { target: number | null; className?: string }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     setNow(Date.now());
@@ -59,7 +60,7 @@ function Countdown({ target }: { target: number | null }) {
         ];
 
   return (
-    <div className="mt-6 border-t border-inv-accent/15 pt-6">
+    <div className={className}>
       {left === 0 ? (
         <p className="text-center font-display text-xl italic text-inv-accent">Hôm nay là ngày chung đôi!</p>
       ) : (

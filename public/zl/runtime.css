@@ -1,0 +1,490 @@
+/* CSS runtime thiệp mẫu ZenLove – bản chép từ template/public/runtime/wedding-runtime.css, thêm phần khung ở cuối. */
+
+[hidden] {
+  display: none !important;
+}
+
+body.wedding-envelope-locked {
+  overflow: hidden;
+}
+
+[data-wedding-envelope].is-open {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+[data-wedding-envelope] {
+  transition: opacity 400ms ease, visibility 400ms ease;
+}
+
+[data-wedding-reveal] {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+[data-wedding-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.wedding-runtime-lightbox {
+  width: min(96vw, 76rem);
+  height: min(94vh, 58rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.wedding-runtime-lightbox::backdrop {
+  background: rgb(0 0 0 / 88%);
+}
+
+.wedding-runtime-lightbox img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wedding-runtime-lightbox button {
+  position: absolute;
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(0 0 0 / 60%);
+  font: 700 1.25rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.wedding-runtime-lightbox [data-lightbox-close] {
+  top: 0;
+  right: 0;
+}
+
+.wedding-runtime-lightbox [data-lightbox-previous] {
+  top: 50%;
+  left: 0;
+}
+
+.wedding-runtime-lightbox [data-lightbox-next] {
+  top: 50%;
+  right: 0;
+}
+
+[data-wedding-form-status][data-state="error"] {
+  color: #a11;
+}
+
+[data-wedding-form-status][data-state="success"] {
+  color: #176b34;
+}
+
+.wedding-runtime-music-toggle {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(35 29 27 / 78%);
+  box-shadow: 0 0.35rem 1.2rem rgb(0 0 0 / 24%);
+  font: 700 1.25rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(0.4rem);
+}
+
+.wedding-runtime-music-toggle.is-playing {
+  animation: wedding-runtime-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes wedding-runtime-pulse {
+  50% { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-wedding-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .wedding-runtime-music-toggle.is-playing {
+    animation: none;
+  }
+}
+
+/* ---------- Khung của website: bỏ bố cục trang ZenLove, thiệp chiếm trọn màn hình ---------- */
+/* Điện thoại: thiệp rộng bằng màn hình. Máy tính: một cột rộng như điện thoại ở giữa. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #efe9e2;
+}
+
+.template-preview-stage,
+.zl-feed {
+  width: 100%;
+  height: 100dvh;
+}
+
+.zl-feed {
+  display: block;
+  background: transparent;
+  --feed-gap: 0px;
+  --feed-card-height: 100dvh;
+}
+
+.zl-feed-stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.zl-feed-card-row {
+  height: 100%;
+}
+
+.zl-feed-card {
+  border-radius: 0;
+  box-shadow: 0 0 40px rgb(0 0 0 / 8%);
+}
+
+/* Mẫu FORM tự co theo bề rộng */
+.zl-feed-card:not(.zen-desktop-app) {
+  width: min(100vw, 500px) !important;
+  height: 100dvh;
+}
+
+/* Mẫu CANVAS rộng cố định (toạ độ tuyệt đối) – runtime.js thu nhỏ bằng zoom khi màn hình hẹp hơn */
+.zl-feed-card.zen-desktop-app {
+  height: var(--zl-fit-height, 100dvh);
+}
+
+/* ---------- Form RSVP trong thiệp (scripts/zl-import.mjs chuẩn hoá) và hộp RSVP / lời chúc ---------- */
+.zl-guest-count {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.ant-select:has(.zl-guest-count) .ant-select-placeholder {
+  display: none;
+}
+
+.zl-form-status:empty {
+  display: none;
+}
+
+.zl-form-status {
+  margin: 8px 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.zl-form-status[data-state="error"] {
+  color: #b42318;
+}
+
+.zl-trap {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+}
+
+.zl-dialog {
+  width: min(92vw, 420px);
+  max-height: 88dvh;
+  padding: 28px 24px 24px;
+  border: 0;
+  border-radius: 18px;
+  color: #2a2522;
+  background: #fffdf9;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 22%);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-y: auto;
+}
+
+.zl-dialog::backdrop {
+  background: rgb(20 16 14 / 55%);
+}
+
+.zl-dialog h2 {
+  margin: 0 32px 18px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.zl-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1ebe4;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zl-dialog-form {
+  display: grid;
+  gap: 14px;
+}
+
+.zl-field {
+  display: grid;
+  gap: 6px;
+}
+
+.zl-field > span,
+.zl-choice legend {
+  font-size: 13px;
+  color: #7a6f68;
+}
+
+.zl-field input,
+.zl-field select,
+.zl-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #e3dad1;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.zl-field input:focus,
+.zl-field select:focus,
+.zl-field textarea:focus {
+  border-color: #b08d57;
+  outline: none;
+}
+
+.zl-choice {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.zl-choice label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.zl-submit {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #2a2522;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zl-submit:disabled {
+  opacity: 0.6;
+}
+
+.zl-wish-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.zl-wish-list article {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f6f0ea;
+}
+
+.zl-wish-list strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.zl-wish-list p {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.zl-muted {
+  color: #7a6f68;
+  text-align: center;
+}
+
+/* Màn mở đầu / lớp phủ phong bì đã đóng (public/zl/runtime.js) */
+.zl-opening-done {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 600ms ease, visibility 0s linear 600ms !important;
+}
+
+/* ---------- Khoá thiệp vừa màn hình: chỉ cuộn dọc, không vuốt lệch sang trái/phải, không phóng to ---------- */
+html,
+body {
+  max-width: 100%;
+  overscroll-behavior: none;
+  /* Cho phép cuộn (kể cả dải ảnh cuộn ngang của mẫu), chặn phóng to bằng hai ngón và chạm đúp */
+  touch-action: pan-x pan-y;
+}
+
+.template-preview-stage,
+.zl-feed,
+.zl-feed-stage,
+.zl-feed-card-row {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.zl-feed-card {
+  overflow: hidden !important;
+}
+
+/* Khung cuộn chính của thiệp chỉ cuộn dọc (mẫu FORM để overflow-x: scroll) */
+[data-invitation-scroll],
+.zl-feed-card .scroll-view {
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+}
+
+/* Khối rộng cố định của mẫu FORM (vd. ảnh bản đồ 488px) không được rộng hơn thiệp */
+.zl-feed-card:not(.zen-desktop-app) .scroll-view [style*="width: 488px"] {
+  max-width: 100% !important;
+}
+
+.zl-feed-card:not(.zen-desktop-app) .scroll-view img[style*="width: 488px"] {
+  object-fit: cover;
+}
+
+/* Đang ở màn mở thiệp (phong bì, cửa, ảnh bìa, màn mở đầu): khoá cuộn cho tới khi mở */
+html.zl-locked [data-invitation-scroll],
+html.zl-locked .zl-feed-card .scroll-view {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+/* ---------- Thành phần động (runtime.js initializeWidgets) ---------- */
+[data-zl-hide], [data-zl-open][hidden] { display: none !important; }
+.zl-lightbox .zl-lightbox-count {
+  position: absolute; left: 0; right: 0; bottom: 18px; margin: 0;
+  color: #fff; font: 13px/1.4 system-ui, sans-serif; text-align: center; opacity: .8;
+}
+.zl-toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 2147483000; margin: 0; max-width: 86vw;
+  padding: 10px 16px; border-radius: 999px; background: rgba(20, 20, 20, .88); color: #fff;
+  font: 14px/1.4 system-ui, sans-serif; text-align: center; overflow-wrap: anywhere;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+}
+.zl-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.zl-gift p { margin: 0 0 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.zl-copy {
+  margin-left: 6px; padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px;
+  background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer;
+}
+.mc-account-accordion .list-head, .mc-account-accordion .item button { cursor: pointer; }
+.mc-account-accordion .list-head.on .icon-wrap { transform: rotate(180deg); }
+.zl-gift-qr-item { display: flex !important; justify-content: center !important; width: 100%; padding: 12px 0 !important; }
+.zl-gift-qr { width: min(220px, 70%); height: auto; border-radius: 8px; background: #fff; cursor: zoom-in; }
+.zl-gift-codes { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 4px 0 16px; }
+.zl-gift-code { margin: 0; text-align: center; }
+.zl-gift-code img { display: block; width: 200px; max-width: 70vw; height: auto; border-radius: 8px; background: #fff; }
+.zl-gift-code figcaption { margin-top: 6px; font-size: 14px; }
+
+/* Nút nhạc mang logo Ngọc Xinh (runtime.js brandMusicButton): logo tròn, quay khi đang phát */
+@keyframes zl-music-spin { to { transform: rotate(360deg); } }
+.zl-music-brand { overflow: hidden; border-radius: 999px !important; }
+.zl-music-brand .zl-music-logo { display: block !important; flex: 0 0 auto !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; transform-origin: 50% 50%; object-fit: contain; border-radius: 999px; background: transparent !important; }
+.zl-music-brand:not(.is-playing) .zl-music-logo { opacity: .75; }
+.zl-music-brand.is-playing .zl-music-logo { animation: zl-music-spin 6s linear infinite; }
+/* Nút vạch sóng của mẫu FORM chỉ rộng bằng các vạch → đặt cỡ nút tròn */
+button.sound.zl-music-brand { width: 40px !important; height: 40px !important; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+.wedding-runtime-music-toggle.zl-music-brand { padding: 2px; background: #0c0b0a; }
+@media (prefers-reduced-motion: reduce) { .zl-music-brand.is-playing .zl-music-logo { animation: none; } }
+
+/* Màn chào studio (runtime.js initializeIntro): 3 kiểu classic / light / photo */
+.zl-intro {
+  position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px; overflow-y: auto; font-family: "Be Vietnam Pro", system-ui, sans-serif; text-align: center;
+  transition: opacity .6s ease, transform .6s ease;
+}
+.zl-intro.is-closing { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.zl-intro-card { width: min(380px, 100%); padding: 32px 24px; border-radius: 20px; }
+.zl-intro-card p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.zl-intro-logo { display: block; width: 56px; height: 56px; margin: 0 auto 20px; border-radius: 999px; }
+.zl-intro-title { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; opacity: .8; }
+.zl-intro-guest { margin: 14px 0 !important; font: italic 600 clamp(28px, 9vw, 38px)/1.2 "Times New Roman", "Noto Serif", serif; }
+.zl-intro-message { font-size: 15px; line-height: 1.6; opacity: .85; }
+.zl-intro-couple { margin-top: 22px !important; font: 600 20px/1.3 "Times New Roman", "Noto Serif", serif; }
+.zl-intro-date { margin-top: 4px !important; font-size: 14px; letter-spacing: .16em; opacity: .75; }
+.zl-intro-open {
+  margin-top: 28px; min-width: 160px; padding: 12px 28px; border: 0; border-radius: 999px;
+  font: 600 15px/1.2 "Be Vietnam Pro", system-ui, sans-serif; letter-spacing: .06em; cursor: pointer;
+  animation: zl-intro-pulse 2.4s ease-in-out infinite;
+}
+@keyframes zl-intro-pulse { 0% { box-shadow: 0 0 0 0 rgba(232, 200, 143, .55); } 100% { box-shadow: 0 0 0 16px rgba(232, 200, 143, 0); } }
+.zl-intro--classic { background: radial-gradient(circle at 50% 30%, #3a2420, #120b0a 75%); color: #f6e7d0; }
+.zl-intro--classic .zl-intro-card { border: 1px solid rgba(214, 178, 122, .45); background: rgba(255, 255, 255, .03); }
+.zl-intro--classic .zl-intro-guest { color: #e8c88f; }
+.zl-intro--classic .zl-intro-open { background: linear-gradient(135deg, #e8c88f, #b8894d); color: #2a1a12; }
+.zl-intro--light { background: linear-gradient(180deg, #fffaf4, #f6e8e1); color: #4a3330; }
+.zl-intro--light .zl-intro-card { background: #fff; box-shadow: 0 20px 50px rgba(120, 70, 60, .15); }
+.zl-intro--light .zl-intro-guest { color: #b3565a; }
+.zl-intro--light .zl-intro-open { background: #b3565a; color: #fff; }
+.zl-intro--photo { background: #111 var(--zl-intro-photo, none) center / cover no-repeat; color: #fff; }
+.zl-intro--photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.65)); }
+.zl-intro--photo .zl-intro-card { position: relative; background: rgba(0, 0, 0, .25); backdrop-filter: blur(6px); }
+.zl-intro--photo .zl-intro-open { background: #fff; color: #222; }
+@media (prefers-reduced-motion: reduce) { .zl-intro, .zl-intro-open { transition: none; animation: none; } }
+
+/* Ghi công cuối thiệp (runtime.js initializeStudioFooter) */
+.zl-studio-footer {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 100%; padding: 22px 16px calc(22px + env(safe-area-inset-bottom)); box-sizing: border-box;
+  background: #0c0b0a; color: rgba(255, 255, 255, .7); font: 12px/1.4 "Be Vietnam Pro", system-ui, sans-serif; text-align: center;
+}
+.zl-studio-footer a { display: inline-flex; align-items: center; gap: 8px; color: #f3d9a4 !important; font-size: 15px; font-weight: 600; letter-spacing: .04em; text-decoration: none !important; }
+.zl-studio-footer img { width: 26px; height: 26px; border-radius: 999px; }

@@ -43,19 +43,23 @@ function Chars({ text, start, mode }: { text: string; start: number; mode: "type
   );
 }
 
-/** Tên, có thể kèm hiệu ứng chữ (chỉ áp dụng trong phần đầu thiệp) */
-function NameText({ text, effect, start }: { text: string; effect?: NameStyle; start: number }) {
+/** Tên, có thể kèm hiệu ứng chữ (chỉ áp dụng trong phần đầu thiệp). Dùng lại ở thư viện mẫu mới */
+export function NameText({ text, effect, start }: { text: string; effect?: NameStyle; start: number }) {
   if (effect === "typewriter") return <Chars text={text} start={start} mode="type" />;
   if (effect === "letters") return <Chars text={text} start={start} mode="letters" />;
   return <>{text}</>;
 }
 
+/** Giá trị data-names: kiểu chữ chọn riêng (không phải "Theo mẫu") ghi đè hiệu ứng mặc định của phong cách */
+export function namesMarker(effect: NameStyle | undefined, fallback: "script" | "caps" | "vintage") {
+  const split = effect === "typewriter" || effect === "letters";
+  return effect && effect !== "auto" ? (split ? "chars" : effect) : fallback;
+}
+
 export function Names({ data, family, className = "", effect }: { data: InvitationView; family: Family; className?: string; effect?: NameStyle }) {
   const g = data.groomName;
   const b = data.brideName;
-  const split = effect === "typewriter" || effect === "letters";
-  // Kiểu chữ chọn riêng (không phải "Theo mẫu") ghi đè hiệu ứng mặc định của phong cách
-  const marker = (fallback: string) => (effect && effect !== "auto" ? (split ? "chars" : effect) : fallback);
+  const marker = (fallback: "script" | "caps" | "vintage") => namesMarker(effect, fallback);
   const groom = <NameText text={g} effect={effect} start={0} />;
   const bride = <NameText text={b} effect={effect} start={g.length + 2} />;
   const caret = effect === "typewriter" ? <span aria-hidden className="inv-caret" /> : null;

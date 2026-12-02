@@ -1,15 +1,15 @@
-import Image from "next/image";
 import { ViewTransition } from "@/lib/view-transition";
 import { ArrowIcon } from "@/components/site/arrow-icon";
 import type { AlbumSummary } from "@/lib/albums";
-import type { Category } from "@/lib/categories";
+import type { Category, CoverSource } from "@/lib/categories";
 import type { PhotoView } from "@/lib/photo-urls";
+import { CoverImage } from "./cover-image";
 import { PhotoImg } from "./photo-img";
 
 type Props = {
   category: Category;
-  /** Ảnh nền hạng mục có trong public/ */
-  hasCover: boolean;
+  /** Ảnh bìa hạng mục (chọn từ album hoặc mặc định) */
+  cover: CoverSource | null;
   albums: AlbumSummary[];
   totalPhotos: number;
   bookingUrl: string;
@@ -21,7 +21,8 @@ const frame = "panel-reveal relative overflow-hidden bg-surface shadow-soft";
  * Đầu trang danh mục kiểu editorial: nội dung bên trái, cụm ảnh dọc bên phải.
  * Ảnh dọc được giữ đúng tỷ lệ thay vì kéo giãn thành banner ngang.
  */
-export function CategoryHero({ category, hasCover, albums, totalPhotos, bookingUrl }: Props) {
+export function CategoryHero({ category, cover, albums, totalPhotos, bookingUrl }: Props) {
+  const hasCover = cover !== null;
   const covers = albums.map((a) => a.cover).filter((c): c is PhotoView => Boolean(c));
   const mainPhoto = hasCover ? null : covers.shift() ?? null;
   // Ảnh nền hạng mục thường lấy từ album mới nhất → ảnh phụ bỏ qua album đó để đa dạng hơn.
@@ -79,15 +80,8 @@ export function CategoryHero({ category, hasCover, albums, totalPhotos, bookingU
           >
             <ViewTransition name={hasCover ? `cover-${category.slug}` : undefined} share="morph" default="none">
             <div className={`relative overflow-hidden bg-surface shadow-soft rounded-[1.75rem] ${side.length ? "row-span-2" : ""}`}>
-              {hasCover ? (
-                <Image
-                  src={category.cover}
-                  alt={category.title}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 32vw, 90vw"
-                  className="object-cover object-top"
-                />
+              {cover ? (
+                <CoverImage cover={cover} alt={category.title} sizes="(min-width: 1024px) 32vw, 90vw" className="object-cover object-top" />
               ) : (
                 mainPhoto && (
                   <PhotoImg

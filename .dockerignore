@@ -12,3 +12,8 @@ plans
 docs
 tsconfig.tsbuildinfo
 *.tar.gz
+
+# Dữ liệu tham khảo bên ngoài – không phải mã nguồn production
+chungdoi_templates
+# Crawler mẫu ZenLove – mẫu đã nhập nằm trong /data/storage/zl-templates
+template

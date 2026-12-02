@@ -3,11 +3,13 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth";
+import { assertStaff, getStaffSession, NO_PERMISSION } from "@/lib/auth";
 import { db } from "@/lib/db";
 import type { FormState } from "@/lib/form-state";
 import { emptyEvent, getTemplate, parseContent, type WishView } from "@/lib/invitation";
 import { deleteInvitationCompletely, INVITATION_ALBUM_CATEGORY, uniqueInvitationSlug } from "@/lib/invitations";
+import { parseOverrides, zlTemplateId } from "@/lib/zl/overrides";
+import { hasZlTemplate } from "@/lib/zl/store";
 
 const field = (form: FormData, key: string, max: number) => String(form.get(key) ?? "").trim().slice(0, max);
 
@@ -17,7 +19,7 @@ const DEFAULT_MESSAGE =
 // ---------- Admin ----------
 
 export async function createInvitation(_: FormState, form: FormData): Promise<FormState> {
-  await requireAdmin();
+  if (!(await getStaffSession("create"))) return { error: NO_PERMISSION };
   const groomName = field(form, "groomName", 60);
   const brideName = field(form, "brideName", 60);
   if (!groomName || !brideName) return { error: "Cần nhập tên chú rể và cô dâu." };
@@ -26,13 +28,17 @@ export async function createInvitation(_: FormState, form: FormData): Promise<Fo
   const date = new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10);
   const slug = await uniqueInvitationSlug(groomName, brideName);
 
+  const requested = field(form, "template", 80);
+  const zlId = zlTemplateId(requested);
+  if (zlId && !(await hasZlTemplate(zlId))) return { error: "Mẫu ZenLove này chưa được nhập trên máy chủ." };
+
   const album = await db.album.create({
     data: { category: INVITATION_ALBUM_CATEGORY, slug: randomUUID(), title: `Thiệp ${groomName} & ${brideName}` },
   });
   const invitation = await db.invitation.create({
     data: {
       slug,
-      template: getTemplate(field(form, "template", 20)).id,
+      template: zlId ? requested : getTemplate(requested).id,
       groomName,
       brideName,
       message: DEFAULT_MESSAGE,
@@ -43,14 +49,23 @@ export async function createInvitation(_: FormState, form: FormData): Promise<Fo
   redirect(`/admin/thiep/${invitation.id}`);
 }
 
-export async function saveInvitation(id: string, raw: unknown): Promise<FormState> {
-  await requireAdmin();
+/** templateData: chỉ thiệp mẫu ZenLove – chữ/ảnh sửa trên thiệp (undefined = giữ nguyên) */
+export async function saveInvitation(id: string, raw: unknown, templateData?: unknown): Promise<FormState> {
+  if (!(await getStaffSession("edit"))) return { error: NO_PERMISSION };
   const parsed = parseContent(raw);
   if (!parsed.ok) return { error: parsed.error };
   const { events, effects, ...rest } = parsed.value;
+  const zlId = zlTemplateId(rest.template);
+  if (zlId && !(await hasZlTemplate(zlId))) return { error: "Mẫu ZenLove này chưa được nhập trên máy chủ." };
   const inv = await db.invitation.update({
     where: { id },
-    data: { ...rest, events: JSON.stringify(events), effects: JSON.stringify(effects), particles: effects.particle !== "none" },
+    data: {
+      ...rest,
+      events: JSON.stringify(events),
+      effects: JSON.stringify(effects),
+      particles: effects.particle !== "none",
+      ...(templateData === undefined ? {} : { templateData: JSON.stringify(parseOverrides(templateData)) }),
+    },
     select: { slug: true },
   });
   revalidatePath(`/thiep/${inv.slug}`);
@@ -58,30 +73,30 @@ export async function saveInvitation(id: string, raw: unknown): Promise<FormStat
 }
 
 export async function setInvitationPublished(id: string, published: boolean) {
-  await requireAdmin();
+  await assertStaff("edit");
   const inv = await db.invitation.update({ where: { id }, data: { published: Boolean(published) }, select: { slug: true } });
   revalidatePath(`/thiep/${inv.slug}`);
   revalidatePath("/admin/thiep");
 }
 
 export async function deleteInvitation(id: string) {
-  await requireAdmin();
+  await assertStaff("delete");
   await deleteInvitationCompletely(id);
   redirect("/admin/thiep");
 }
 
 export async function setWishHidden(id: string, hidden: boolean) {
-  await requireAdmin();
+  await assertStaff("edit");
   await db.wish.update({ where: { id }, data: { hidden: Boolean(hidden) } });
 }
 
 export async function deleteWish(id: string) {
-  await requireAdmin();
+  await assertStaff("delete");
   await db.wish.delete({ where: { id } });
 }
 
 export async function deleteRsvp(id: string) {
-  await requireAdmin();
+  await assertStaff("delete");
   await db.rsvp.delete({ where: { id } });
 }
 

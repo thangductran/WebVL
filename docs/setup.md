@@ -175,7 +175,7 @@ npm start -- -p 3001
 
 | Kiểm tra | Kết quả đúng |
 |---|---|
-| Mở `/` | Logo hiện dần, 3 khối Ảnh cưới · Make up · Ảnh concept có ảnh nền |
+| Mở `/` | Logo hiện dần, 3 khối Wedding · Concept · Academy có ảnh nền |
 | Mở `/make-up` | Có album và số ảnh (ví dụ 8 album · 49 ảnh) |
 | Mở một album, bấm vào ảnh | Ảnh hiện nét, mở được trình xem toàn màn hình |
 | Mở `/admin` | Chuyển sang trang đăng nhập; đăng nhập bằng `ADMIN_EMAIL` / `ADMIN_PASSWORD` |
@@ -192,7 +192,7 @@ npm run import -- "<thư mục>" <anh-cuoi | make-up | concept>
 - Mỗi **thư mục con** = một album (tên thư mục = tên album).
 - Ảnh nằm trực tiếp trong `<thư mục>` → một album mang tên chính thư mục đó.
 - Chạy lại an toàn: ảnh đã nhập được bỏ qua.
-- Ảnh nền 3 khối trang chủ: đặt `anh-cuoi.jpg`, `make-up.jpg`, `concept.jpg` (ảnh dọc, ≥ 1300 px chiều ngang) vào `public/images/categories/`.
+- Ảnh nền 3 khối trang chủ: chọn trong admin (album → **Bìa trang chủ**). Ảnh mặc định khi chưa chọn: `anh-cuoi.jpg`, `concept.jpg`, `make-up.jpg` (ảnh dọc, ≥ 1300 px chiều ngang) trong `public/images/categories/`.
 
 ---
 

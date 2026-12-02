@@ -18,7 +18,7 @@ export type WishRow = { id: string; name: string; message: string; hidden: boole
 const SIDE: Record<string, string> = { groom: "Nhà trai", bride: "Nhà gái" };
 const when = (iso: string) => new Date(iso).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short", timeStyle: "short" });
 
-export function RsvpPanel({ invitationId, initial }: { invitationId: string; initial: RsvpRow[] }) {
+export function RsvpPanel({ invitationId, initial, canDelete }: { invitationId: string; initial: RsvpRow[]; canDelete: boolean }) {
   const [rows, setRows] = useState(initial);
   const [, startTransition] = useTransition();
   const yes = rows.filter((r) => r.attending);
@@ -65,9 +65,11 @@ export function RsvpPanel({ invitationId, initial }: { invitationId: string; ini
                 </p>
                 {r.note && <p className="mt-2 whitespace-pre-line">{r.note}</p>}
               </div>
-              <button type="button" onClick={() => remove(r.id)} className="label shrink-0 cursor-pointer text-red-700 hover:text-red-800">
-                Xoá
-              </button>
+              {canDelete && (
+                <button type="button" onClick={() => remove(r.id)} className="label shrink-0 cursor-pointer text-red-700 hover:text-red-800">
+                  Xoá
+                </button>
+              )}
             </li>
           ))}
         </ul>
@@ -76,7 +78,7 @@ export function RsvpPanel({ invitationId, initial }: { invitationId: string; ini
   );
 }
 
-export function WishesPanel({ initial }: { initial: WishRow[] }) {
+export function WishesPanel({ initial, canEdit, canDelete }: { initial: WishRow[]; canEdit: boolean; canDelete: boolean }) {
   const [rows, setRows] = useState(initial);
   const [, startTransition] = useTransition();
 
@@ -102,12 +104,16 @@ export function WishesPanel({ initial }: { initial: WishRow[] }) {
             <p className="mt-1 whitespace-pre-line">{w.message}</p>
           </div>
           <div className="flex shrink-0 gap-4">
-            <button type="button" onClick={() => toggle(w.id, !w.hidden)} className="label cursor-pointer text-muted hover:text-ink">
-              {w.hidden ? "Hiện" : "Ẩn"}
-            </button>
-            <button type="button" onClick={() => remove(w.id)} className="label cursor-pointer text-red-700 hover:text-red-800">
-              Xoá
-            </button>
+            {canEdit && (
+              <button type="button" onClick={() => toggle(w.id, !w.hidden)} className="label cursor-pointer text-muted hover:text-ink">
+                {w.hidden ? "Hiện" : "Ẩn"}
+              </button>
+            )}
+            {canDelete && (
+              <button type="button" onClick={() => remove(w.id)} className="label cursor-pointer text-red-700 hover:text-red-800">
+                Xoá
+              </button>
+            )}
           </div>
         </li>
       ))}

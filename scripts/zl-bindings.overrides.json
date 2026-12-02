@@ -1,0 +1,84 @@
+{
+  "moc-am": {
+    "text-0139": {
+      "t": "{groom}",
+      "k": "name"
+    },
+    "text-0140": {
+      "t": "{bride}",
+      "k": "name"
+    }
+  },
+  "net-hoa-mau-nuoc": {
+    "text-0043": {
+      "t": "{yy}",
+      "k": "date"
+    }
+  },
+  "thiep-cuoi-18-pre": {
+    "text-0061": {
+      "t": "{groom}",
+      "k": "name"
+    },
+    "text-0060": {
+      "t": "{bride}",
+      "k": "name"
+    }
+  },
+  "thiep-cuoi-82-new": {
+    "text-0022": {
+      "t": "{groom}",
+      "k": "name"
+    }
+  },
+  "thiep-cuoi-89-pre": {
+    "text-0066": {
+      "t": "{groom}",
+      "k": "name"
+    },
+    "text-0068": {
+      "t": "{bride}",
+      "k": "name"
+    },
+    "text-0099": {
+      "t": "{M}.{yyyy}",
+      "k": "date"
+    }
+  },
+  "thiep-cuoi-95-premium": {
+    "text-0021": {
+      "t": "{groom}",
+      "k": "name"
+    },
+    "text-0022": {
+      "t": "{bride}",
+      "k": "name"
+    }
+  },
+  "thiep-cuoi-221-pre": {
+    "text-0030": {
+      "t": "{mon:en:title}",
+      "k": "date"
+    }
+  },
+  "thiep-cuoi-222-pre": {
+    "text-0038": {
+      "t": "{mon:en:title}",
+      "k": "date"
+    }
+  },
+  "thiep-cuoi-xanh-trend-19-pre": {
+    "text-0081": {
+      "t": "{dd}",
+      "k": "date"
+    },
+    "text-0083": {
+      "t": "{MM}",
+      "k": "date"
+    },
+    "text-0091": {
+      "t": "{yyyy}",
+      "k": "date"
+    }
+  }
+}

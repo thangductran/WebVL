@@ -1,0 +1,48 @@
+{
+  "changed": 0,
+  "total": 6,
+  "rows": [
+    {
+      "file": "1440x900-1-closed.png",
+      "size": "1440x900",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "1440x900-2-open.png",
+      "size": "1440x900",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "1440x900-3-full.png",
+      "size": "1440x5051",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "390x844-1-closed.png",
+      "size": "390x844",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "390x844-2-open.png",
+      "size": "390x844",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "390x844-3-full.png",
+      "size": "390x4985",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    }
+  ]
+}

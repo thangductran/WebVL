@@ -13,10 +13,13 @@ export type AlbumSummary = {
 };
 
 /** Danh sách album kèm ảnh cover (cover đã chọn, hoặc ảnh đầu tiên). */
+/** Số album đầu hạng mục (có ảnh) hiện ở khối nổi bật của trang hạng mục */
+export const FEATURED_ALBUMS = 2;
+
 export async function listAlbums(category?: string): Promise<AlbumSummary[]> {
   const albums = await db.album.findMany({
     where: category ? { category } : undefined,
-    orderBy: { createdAt: "desc" },
+    orderBy: [{ position: "asc" }, { createdAt: "desc" }],
     include: {
       _count: { select: { photos: true } },
       photos: { orderBy: { position: "asc" }, take: 1, select: photoViewSelect },

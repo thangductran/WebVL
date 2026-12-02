@@ -5,7 +5,7 @@ import { CATEGORIES } from "@/lib/categories";
 import { SITE } from "@/lib/site";
 import { ArrowIcon } from "./arrow-icon";
 import { TransitionLink, type NavType } from "./transition-link";
-import type { NavUser } from "./user-nav";
+import { isStaffRole, type NavUser } from "./user-nav";
 
 type Props = {
   user: NavUser | null;
@@ -26,7 +26,7 @@ const navLink =
   "after:transition-transform after:duration-500 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100";
 
 export function SiteHeader({ user, current, bookingUrl = SITE.bookingUrl }: Props) {
-  const isAdmin = user?.role === "ADMIN";
+  const isAdmin = isStaffRole(user?.role);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">

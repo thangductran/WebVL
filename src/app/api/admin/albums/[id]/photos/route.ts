@@ -1,4 +1,4 @@
-import { getAdminSession } from "@/lib/auth";
+import { getStaffSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { MAX_UPLOAD_BYTES, ingestPhoto } from "@/lib/photos";
 
@@ -6,7 +6,7 @@ type Params = { params: Promise<{ id: string }> };
 
 // Bulk upload: client gửi từng file một để hiển thị tiến độ; endpoint cũng nhận nhiều file.
 export async function POST(req: Request, { params }: Params) {
-  if (!(await getAdminSession())) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await getStaffSession("create"))) return Response.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await params;
   const album = await db.album.findUnique({ where: { id }, select: { id: true } });

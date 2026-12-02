@@ -1,5 +1,5 @@
 import { writeFile } from "node:fs/promises";
-import { getAdminSession } from "@/lib/auth";
+import { getStaffSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import {
   ensureMusicDir,
@@ -15,7 +15,7 @@ type Params = { params: Promise<{ id: string }> };
 
 /** Upload / thay nhạc nền của thiệp */
 export async function POST(req: Request, { params }: Params) {
-  if (!(await getAdminSession())) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await getStaffSession("create"))) return Response.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await params;
   const inv = await db.invitation.findUnique({ where: { id }, select: { musicFile: true } });
   if (!inv) return Response.json({ error: "Không tìm thấy thiệp" }, { status: 404 });
@@ -36,7 +36,7 @@ export async function POST(req: Request, { params }: Params) {
 
 /** Gỡ nhạc nền */
 export async function DELETE(_req: Request, { params }: Params) {
-  if (!(await getAdminSession())) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await getStaffSession("delete"))) return Response.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await params;
   const inv = await db.invitation.findUnique({ where: { id }, select: { musicFile: true } });
   if (!inv) return Response.json({ error: "Không tìm thấy thiệp" }, { status: 404 });

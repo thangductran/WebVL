@@ -34,9 +34,17 @@ export const viewport: Viewport = {
   themeColor: "#fbf8f3",
 };
 
+// Trình duyệt nhúng trong app (Messenger, Facebook, Instagram, Zalo…; trên iOS là WKWebView – UA không có "Safari/"):
+// hiệu ứng View Transition khi chuyển trang phía client để lại màn hình trắng. Gỡ API trước khi React chạy →
+// React bắt lỗi và áp thay đổi ngay, không hiệu ứng. Trình duyệt thường giữ nguyên hiệu ứng.
+const DISABLE_VIEW_TRANSITIONS_IN_APP = `(function(){try{var u=navigator.userAgent;if(/FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\\//.test(u)||(/iPhone|iPad|iPod/.test(u)&&!/Safari\\//.test(u))){delete Document.prototype.startViewTransition}}catch(e){}})()`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" className={`${cormorant.variable} ${beVietnam.variable} ${dancing.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: DISABLE_VIEW_TRANSITIONS_IN_APP }} />
+      </head>
       <body>{children}</body>
     </html>
   );

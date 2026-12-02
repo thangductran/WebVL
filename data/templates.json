@@ -1,0 +1,3050 @@
+{
+  "schema": "webvl-template-inventory@1",
+  "generatedFrom": "src/lib/invitation.ts (TEMPLATES) + prisma/dev.db (Invitation.template)",
+  "counts": {
+    "templates": 42,
+    "families": 13,
+    "invitations": 1
+  },
+  "unknownTemplateIdsInDb": [],
+  "templates": [
+    {
+      "index": 1,
+      "id": "minimal",
+      "name": "Tối giản – Ngà vàng",
+      "family": "minimal",
+      "group": "Tối giản",
+      "variant": "Ngà vàng",
+      "description": "Nền ngà, chữ serif thanh mảnh, nhiều khoảng trắng",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"minimal\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Divider"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fbf8f3",
+        "surface": "#ffffff",
+        "ink": "#1f1c19",
+        "muted": "#6f675e",
+        "accent": "#876a34",
+        "deep": "#876a34",
+        "onDeep": "#fdf6e6",
+        "gold": "#876a34",
+        "wash": [
+          "#fbf8f3",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 2,
+      "id": "traditional",
+      "name": "Truyền thống – Đỏ son",
+      "family": "traditional",
+      "group": "Truyền thống",
+      "variant": "Đỏ son",
+      "description": "Chữ Song Hỷ, khung vòm, nền đỏ phần đầu thiệp",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"traditional\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "DoubleHappiness"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fbf3e6",
+        "surface": "#fffaf1",
+        "ink": "#3a1512",
+        "muted": "#7a564c",
+        "accent": "#a5281f",
+        "deep": "#a5281f",
+        "onDeep": "#fdf3dc",
+        "gold": "#f3cf7a",
+        "wash": [
+          "#fbf3e6",
+          "#fffaf1"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "confetti"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 3,
+      "id": "traditional-deep",
+      "name": "Truyền thống – Đỏ đậm",
+      "family": "traditional",
+      "group": "Truyền thống",
+      "variant": "Đỏ đậm",
+      "description": "Chữ Song Hỷ, khung vòm, nền đỏ phần đầu thiệp",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"traditional\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "DoubleHappiness"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fbf3e6",
+        "surface": "#fffaf1",
+        "ink": "#3a1512",
+        "muted": "#7a564c",
+        "accent": "#7e1a16",
+        "deep": "#6e1512",
+        "onDeep": "#fdf3dc",
+        "gold": "#e9c46a",
+        "wash": [
+          "#fbf3e6",
+          "#fffaf1"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "confetti"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 4,
+      "id": "floral",
+      "name": "Hoa lá – Xanh lá",
+      "family": "floral",
+      "group": "Hoa lá",
+      "variant": "Xanh lá",
+      "description": "Nhành lá vẽ mảnh, chữ viết tay, khung oval",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"floral\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Branch"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f5f7f1",
+        "surface": "#ffffff",
+        "ink": "#23301f",
+        "muted": "#5f6b59",
+        "accent": "#5b7650",
+        "deep": "#5b7650",
+        "onDeep": "#fdf6e6",
+        "gold": "#5b7650",
+        "wash": [
+          "#f5f7f1",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "leaf"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 5,
+      "id": "floral-blue",
+      "name": "Hoa lá – Xanh lam",
+      "family": "floral",
+      "group": "Hoa lá",
+      "variant": "Xanh lam",
+      "description": "Nhành lá vẽ mảnh, chữ viết tay, khung oval",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"floral\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Branch"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f3f6fa",
+        "surface": "#ffffff",
+        "ink": "#1e2a3b",
+        "muted": "#5b6678",
+        "accent": "#46679a",
+        "deep": "#5b7650",
+        "onDeep": "#fdf6e6",
+        "gold": "#5b7650",
+        "wash": [
+          "#f5f7f1",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "leaf"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 6,
+      "id": "baroque-ruby",
+      "name": "Châu Âu cổ điển – Đỏ rượu",
+      "family": "baroque",
+      "group": "Châu Âu cổ điển",
+      "variant": "Đỏ rượu",
+      "description": "Nền hoa văn damask, khung vàng góc uốn lượn",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"baroque\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Damask",
+          "OrnateFrame",
+          "Crest"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f8f3ea",
+        "surface": "#fffdf8",
+        "ink": "#2a2118",
+        "muted": "#6b5f50",
+        "accent": "#7a1d2a",
+        "deep": "#5c1520",
+        "onDeep": "#f6e7c1",
+        "gold": "#c9a24f",
+        "wash": [
+          "#f8f3ea",
+          "#fffdf8"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 7,
+      "id": "baroque-emerald",
+      "name": "Châu Âu cổ điển – Xanh ngọc",
+      "family": "baroque",
+      "group": "Châu Âu cổ điển",
+      "variant": "Xanh ngọc",
+      "description": "Nền hoa văn damask, khung vàng góc uốn lượn",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"baroque\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Damask",
+          "OrnateFrame",
+          "Crest"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f8f3ea",
+        "surface": "#fffdf8",
+        "ink": "#2a2118",
+        "muted": "#6b5f50",
+        "accent": "#1f5a46",
+        "deep": "#123a2e",
+        "onDeep": "#f6e7c1",
+        "gold": "#c9a24f",
+        "wash": [
+          "#f8f3ea",
+          "#fffdf8"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 8,
+      "id": "baroque-navy",
+      "name": "Châu Âu cổ điển – Lam đêm",
+      "family": "baroque",
+      "group": "Châu Âu cổ điển",
+      "variant": "Lam đêm",
+      "description": "Nền hoa văn damask, khung vàng góc uốn lượn",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"baroque\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Damask",
+          "OrnateFrame",
+          "Crest"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f8f3ea",
+        "surface": "#fffdf8",
+        "ink": "#2a2118",
+        "muted": "#6b5f50",
+        "accent": "#1f3563",
+        "deep": "#14213d",
+        "onDeep": "#f6e7c1",
+        "gold": "#c9a24f",
+        "wash": [
+          "#f8f3ea",
+          "#fffdf8"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 9,
+      "id": "baroque-ivory",
+      "name": "Châu Âu cổ điển – Ngà",
+      "family": "baroque",
+      "group": "Châu Âu cổ điển",
+      "variant": "Ngà",
+      "description": "Nền hoa văn damask, khung vàng góc uốn lượn",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"baroque\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Damask",
+          "OrnateFrame",
+          "Crest"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f8f3ea",
+        "surface": "#fffdf8",
+        "ink": "#2a2118",
+        "muted": "#6b5f50",
+        "accent": "#7d5f28",
+        "deep": "#efe4cf",
+        "onDeep": "#3a2d1c",
+        "gold": "#a8823a",
+        "wash": [
+          "#f8f3ea",
+          "#fffdf8"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 10,
+      "id": "baroque-noir",
+      "name": "Châu Âu cổ điển – Đen vàng",
+      "family": "baroque",
+      "group": "Châu Âu cổ điển",
+      "variant": "Đen vàng",
+      "description": "Nền hoa văn damask, khung vàng góc uốn lượn",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"baroque\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Damask",
+          "OrnateFrame",
+          "Crest"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f8f3ea",
+        "surface": "#fffdf8",
+        "ink": "#2a2118",
+        "muted": "#6b5f50",
+        "accent": "#8a6a2c",
+        "deep": "#1b1714",
+        "onDeep": "#f3e6c4",
+        "gold": "#cfa957",
+        "wash": [
+          "#f8f3ea",
+          "#fffdf8"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 11,
+      "id": "porcelain-cobalt",
+      "name": "Men sứ – Lam",
+      "family": "porcelain",
+      "group": "Men sứ",
+      "variant": "Lam",
+      "description": "Vòng hoa văn men sứ quanh ảnh tròn, dải sóng mây",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"porcelain\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "PorcelainRing",
+          "WaveBand"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fbf8f1",
+        "surface": "#ffffff",
+        "ink": "#1f2433",
+        "muted": "#5d6273",
+        "accent": "#1f4e9c",
+        "deep": "#1f4e9c",
+        "onDeep": "#fdf6e6",
+        "gold": "#1f4e9c",
+        "wash": [
+          "#fbf8f1",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 12,
+      "id": "porcelain-ruby",
+      "name": "Men sứ – Đỏ",
+      "family": "porcelain",
+      "group": "Men sứ",
+      "variant": "Đỏ",
+      "description": "Vòng hoa văn men sứ quanh ảnh tròn, dải sóng mây",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"porcelain\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "PorcelainRing",
+          "WaveBand"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fbf8f1",
+        "surface": "#ffffff",
+        "ink": "#1f2433",
+        "muted": "#5d6273",
+        "accent": "#a12a2a",
+        "deep": "#1f4e9c",
+        "onDeep": "#fdf6e6",
+        "gold": "#1f4e9c",
+        "wash": [
+          "#fbf8f1",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 13,
+      "id": "porcelain-bronze",
+      "name": "Men sứ – Nâu đồng",
+      "family": "porcelain",
+      "group": "Men sứ",
+      "variant": "Nâu đồng",
+      "description": "Vòng hoa văn men sứ quanh ảnh tròn, dải sóng mây",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"porcelain\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "PorcelainRing",
+          "WaveBand"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fbf8f1",
+        "surface": "#ffffff",
+        "ink": "#1f2433",
+        "muted": "#5d6273",
+        "accent": "#83552a",
+        "deep": "#1f4e9c",
+        "onDeep": "#fdf6e6",
+        "gold": "#1f4e9c",
+        "wash": [
+          "#fbf8f1",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 14,
+      "id": "porcelain-rose",
+      "name": "Men sứ – Hồng",
+      "family": "porcelain",
+      "group": "Men sứ",
+      "variant": "Hồng",
+      "description": "Vòng hoa văn men sứ quanh ảnh tròn, dải sóng mây",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"porcelain\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "PorcelainRing",
+          "WaveBand"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fbf8f1",
+        "surface": "#ffffff",
+        "ink": "#1f2433",
+        "muted": "#5d6273",
+        "accent": "#a8405f",
+        "deep": "#1f4e9c",
+        "onDeep": "#fdf6e6",
+        "gold": "#1f4e9c",
+        "wash": [
+          "#fbf8f1",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 15,
+      "id": "porcelain-olive",
+      "name": "Men sứ – Ô liu",
+      "family": "porcelain",
+      "group": "Men sứ",
+      "variant": "Ô liu",
+      "description": "Vòng hoa văn men sứ quanh ảnh tròn, dải sóng mây",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"porcelain\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "PorcelainRing",
+          "WaveBand"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fbf8f1",
+        "surface": "#ffffff",
+        "ink": "#1f2433",
+        "muted": "#5d6273",
+        "accent": "#56622f",
+        "deep": "#1f4e9c",
+        "onDeep": "#fdf6e6",
+        "gold": "#1f4e9c",
+        "wash": [
+          "#fbf8f1",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 16,
+      "id": "royal-ruby",
+      "name": "Hoàng gia – Đỏ",
+      "family": "royal",
+      "group": "Hoàng gia",
+      "variant": "Đỏ",
+      "description": "Nền màu đậm, khung vàng đôi, huy hiệu trang trí",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"royal\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Crest"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f7f2e8",
+        "surface": "#fffdf7",
+        "ink": "#251d14",
+        "muted": "#6b5f50",
+        "accent": "#8c1c24",
+        "deep": "#6d0f1a",
+        "onDeep": "#f8ecd0",
+        "gold": "#d4af5f",
+        "wash": [
+          "#f7f2e8",
+          "#fffdf7"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 17,
+      "id": "royal-emerald",
+      "name": "Hoàng gia – Xanh lục",
+      "family": "royal",
+      "group": "Hoàng gia",
+      "variant": "Xanh lục",
+      "description": "Nền màu đậm, khung vàng đôi, huy hiệu trang trí",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"royal\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Crest"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f7f2e8",
+        "surface": "#fffdf7",
+        "ink": "#251d14",
+        "muted": "#6b5f50",
+        "accent": "#1d5c43",
+        "deep": "#0f3b2c",
+        "onDeep": "#f8ecd0",
+        "gold": "#d4af5f",
+        "wash": [
+          "#f7f2e8",
+          "#fffdf7"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 18,
+      "id": "royal-navy",
+      "name": "Hoàng gia – Lam",
+      "family": "royal",
+      "group": "Hoàng gia",
+      "variant": "Lam",
+      "description": "Nền màu đậm, khung vàng đôi, huy hiệu trang trí",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"royal\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Crest"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f7f2e8",
+        "surface": "#fffdf7",
+        "ink": "#251d14",
+        "muted": "#6b5f50",
+        "accent": "#24407a",
+        "deep": "#172a4f",
+        "onDeep": "#f8ecd0",
+        "gold": "#d4af5f",
+        "wash": [
+          "#f7f2e8",
+          "#fffdf7"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 19,
+      "id": "royal-violet",
+      "name": "Hoàng gia – Tím",
+      "family": "royal",
+      "group": "Hoàng gia",
+      "variant": "Tím",
+      "description": "Nền màu đậm, khung vàng đôi, huy hiệu trang trí",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"royal\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Crest"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f7f2e8",
+        "surface": "#fffdf7",
+        "ink": "#251d14",
+        "muted": "#6b5f50",
+        "accent": "#5b2d70",
+        "deep": "#3b1c4a",
+        "onDeep": "#f8ecd0",
+        "gold": "#d4af5f",
+        "wash": [
+          "#f7f2e8",
+          "#fffdf7"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 20,
+      "id": "watercolor-sunflower",
+      "name": "Màu nước – Hướng dương",
+      "family": "watercolor",
+      "group": "Màu nước",
+      "variant": "Hướng dương",
+      "description": "Vệt màu nước loang, hoa vẽ tay, ảnh khung polaroid",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"watercolor\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "WatercolorWash",
+          "FlowerCluster"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdfaf4",
+        "surface": "#ffffff",
+        "ink": "#2d2a26",
+        "muted": "#68625a",
+        "accent": "#8a5a12",
+        "deep": "#8a5a12",
+        "onDeep": "#fdf6e6",
+        "gold": "#8a5a12",
+        "wash": [
+          "#f6d365",
+          "#d7e3b5"
+        ],
+        "flower": "sunflower",
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "leaf | petal (theo flower)"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 21,
+      "id": "watercolor-dried",
+      "name": "Màu nước – Hoa khô cam",
+      "family": "watercolor",
+      "group": "Màu nước",
+      "variant": "Hoa khô cam",
+      "description": "Vệt màu nước loang, hoa vẽ tay, ảnh khung polaroid",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"watercolor\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "WatercolorWash",
+          "FlowerCluster"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdfaf4",
+        "surface": "#ffffff",
+        "ink": "#2d2a26",
+        "muted": "#68625a",
+        "accent": "#a34f28",
+        "deep": "#8a5a12",
+        "onDeep": "#fdf6e6",
+        "gold": "#8a5a12",
+        "wash": [
+          "#f2c7a5",
+          "#eadbc1"
+        ],
+        "flower": "dried",
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "leaf | petal (theo flower)"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 22,
+      "id": "watercolor-sakura",
+      "name": "Màu nước – Anh đào",
+      "family": "watercolor",
+      "group": "Màu nước",
+      "variant": "Anh đào",
+      "description": "Vệt màu nước loang, hoa vẽ tay, ảnh khung polaroid",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"watercolor\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "WatercolorWash",
+          "FlowerCluster"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdfaf4",
+        "surface": "#ffffff",
+        "ink": "#2d2a26",
+        "muted": "#68625a",
+        "accent": "#b04a6c",
+        "deep": "#8a5a12",
+        "onDeep": "#fdf6e6",
+        "gold": "#8a5a12",
+        "wash": [
+          "#f7cad6",
+          "#fde4ea"
+        ],
+        "flower": "sakura",
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "leaf | petal (theo flower)"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 23,
+      "id": "watercolor-sage",
+      "name": "Màu nước – Lá xanh",
+      "family": "watercolor",
+      "group": "Màu nước",
+      "variant": "Lá xanh",
+      "description": "Vệt màu nước loang, hoa vẽ tay, ảnh khung polaroid",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"watercolor\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "WatercolorWash",
+          "FlowerCluster"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdfaf4",
+        "surface": "#ffffff",
+        "ink": "#2d2a26",
+        "muted": "#68625a",
+        "accent": "#55684a",
+        "deep": "#8a5a12",
+        "onDeep": "#fdf6e6",
+        "gold": "#8a5a12",
+        "wash": [
+          "#cfdcc3",
+          "#efe6d2"
+        ],
+        "flower": "leaf",
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "leaf | petal (theo flower)"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 24,
+      "id": "watercolor-blush",
+      "name": "Màu nước – Hồng boho",
+      "family": "watercolor",
+      "group": "Màu nước",
+      "variant": "Hồng boho",
+      "description": "Vệt màu nước loang, hoa vẽ tay, ảnh khung polaroid",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"watercolor\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "WatercolorWash",
+          "FlowerCluster"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdfaf4",
+        "surface": "#ffffff",
+        "ink": "#2d2a26",
+        "muted": "#68625a",
+        "accent": "#a8505b",
+        "deep": "#8a5a12",
+        "onDeep": "#fdf6e6",
+        "gold": "#8a5a12",
+        "wash": [
+          "#f4c9c9",
+          "#f6e3d6"
+        ],
+        "flower": "rose",
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "leaf | petal (theo flower)"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 25,
+      "id": "watercolor-mocha",
+      "name": "Màu nước – Nâu mocha",
+      "family": "watercolor",
+      "group": "Màu nước",
+      "variant": "Nâu mocha",
+      "description": "Vệt màu nước loang, hoa vẽ tay, ảnh khung polaroid",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"watercolor\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "WatercolorWash",
+          "FlowerCluster"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdfaf4",
+        "surface": "#ffffff",
+        "ink": "#2d2a26",
+        "muted": "#68625a",
+        "accent": "#7f523d",
+        "deep": "#8a5a12",
+        "onDeep": "#fdf6e6",
+        "gold": "#8a5a12",
+        "wash": [
+          "#e5cbb7",
+          "#f1e3d3"
+        ],
+        "flower": "rose",
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "leaf | petal (theo flower)"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 26,
+      "id": "watercolor-terracotta",
+      "name": "Màu nước – Đất nung",
+      "family": "watercolor",
+      "group": "Màu nước",
+      "variant": "Đất nung",
+      "description": "Vệt màu nước loang, hoa vẽ tay, ảnh khung polaroid",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"watercolor\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "WatercolorWash",
+          "FlowerCluster"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdfaf4",
+        "surface": "#ffffff",
+        "ink": "#2d2a26",
+        "muted": "#68625a",
+        "accent": "#b0582f",
+        "deep": "#8a5a12",
+        "onDeep": "#fdf6e6",
+        "gold": "#8a5a12",
+        "wash": [
+          "#efb98f",
+          "#f4dcc3"
+        ],
+        "flower": "dried",
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "leaf | petal (theo flower)"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 27,
+      "id": "vintage-red",
+      "name": "Giấy xưa – Đỏ",
+      "family": "vintage",
+      "group": "Giấy xưa",
+      "variant": "Đỏ",
+      "description": "Nền giấy kem có vân, tem tròn, ảnh dán băng keo",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"vintage\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "PaperGrain",
+          "Stamp",
+          "Tape"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f4ecdc",
+        "surface": "#fbf5e8",
+        "ink": "#3b2a20",
+        "muted": "#6a5848",
+        "accent": "#9d2a22",
+        "deep": "#9d2a22",
+        "onDeep": "#fdf6e6",
+        "gold": "#9d2a22",
+        "wash": [
+          "#f4ecdc",
+          "#fbf5e8"
+        ],
+        "deepHero": false,
+        "nameStyle": "vintage"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 28,
+      "id": "playful-red",
+      "name": "Dễ thương – Đỏ",
+      "family": "playful",
+      "group": "Dễ thương",
+      "variant": "Đỏ",
+      "description": "Tim và hoa giấy, khung ảnh bo tròn, chữ viết tay",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"playful\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Confetti",
+          "Heart"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fff6f4",
+        "surface": "#ffffff",
+        "ink": "#3a2326",
+        "muted": "#765c5f",
+        "accent": "#c63a3a",
+        "deep": "#c63a3a",
+        "onDeep": "#fdf6e6",
+        "gold": "#c63a3a",
+        "wash": [
+          "#ffd9d4",
+          "#ffe9c7"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "heart"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 1
+    },
+    {
+      "index": 29,
+      "id": "botanical-blue",
+      "name": "Hoa cỏ xanh – Xanh lam",
+      "family": "botanical",
+      "group": "Hoa cỏ xanh",
+      "variant": "Xanh lam",
+      "description": "Vòng hoa dại vẽ nét nở dần và đung đưa, ảnh khung vòm, chữ viết tay",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"botanical\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Wildflowers"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f5f7fb",
+        "surface": "#ffffff",
+        "ink": "#1d2638",
+        "muted": "#5a6478",
+        "accent": "#3f5f9a",
+        "deep": "#3f5f9a",
+        "onDeep": "#fdf6e6",
+        "gold": "#3f5f9a",
+        "wash": [
+          "#f5f7fb",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "petal"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 30,
+      "id": "botanical-mist",
+      "name": "Hoa cỏ xanh – Xanh khói",
+      "family": "botanical",
+      "group": "Hoa cỏ xanh",
+      "variant": "Xanh khói",
+      "description": "Vòng hoa dại vẽ nét nở dần và đung đưa, ảnh khung vòm, chữ viết tay",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"botanical\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Wildflowers"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f4f6f7",
+        "surface": "#ffffff",
+        "ink": "#1f2a33",
+        "muted": "#5a6478",
+        "accent": "#56708a",
+        "deep": "#3f5f9a",
+        "onDeep": "#fdf6e6",
+        "gold": "#3f5f9a",
+        "wash": [
+          "#f5f7fb",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "petal"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 31,
+      "id": "botanical-lavender",
+      "name": "Hoa cỏ xanh – Oải hương",
+      "family": "botanical",
+      "group": "Hoa cỏ xanh",
+      "variant": "Oải hương",
+      "description": "Vòng hoa dại vẽ nét nở dần và đung đưa, ảnh khung vòm, chữ viết tay",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"botanical\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Wildflowers"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f7f5fb",
+        "surface": "#ffffff",
+        "ink": "#2a2338",
+        "muted": "#5a6478",
+        "accent": "#6b5a98",
+        "deep": "#3f5f9a",
+        "onDeep": "#fdf6e6",
+        "gold": "#3f5f9a",
+        "wash": [
+          "#f5f7fb",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "petal"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 32,
+      "id": "botanical-sage",
+      "name": "Hoa cỏ xanh – Xanh rêu",
+      "family": "botanical",
+      "group": "Hoa cỏ xanh",
+      "variant": "Xanh rêu",
+      "description": "Vòng hoa dại vẽ nét nở dần và đung đưa, ảnh khung vòm, chữ viết tay",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"botanical\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Wildflowers"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f4f7f3",
+        "surface": "#ffffff",
+        "ink": "#1f2b22",
+        "muted": "#5a6478",
+        "accent": "#4f6b58",
+        "deep": "#3f5f9a",
+        "onDeep": "#fdf6e6",
+        "gold": "#3f5f9a",
+        "wash": [
+          "#f5f7fb",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "petal"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 33,
+      "id": "cinema-noir",
+      "name": "Điện ảnh – Đen trắng",
+      "family": "cinema",
+      "group": "Điện ảnh",
+      "variant": "Đen trắng",
+      "description": "Nền tối như rạp phim, dải phim chạy hai bên, đếm ngược 3-2-1 trước khi ảnh hiện, vé xem phim",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"cinema\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "FilmStrip",
+          "FilmLeader",
+          "Ticket"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f6f3ee",
+        "surface": "#ffffff",
+        "ink": "#1c1a17",
+        "muted": "#68625a",
+        "accent": "#5d5850",
+        "deep": "#141210",
+        "onDeep": "#efe6d4",
+        "gold": "#e6dfd2",
+        "wash": [
+          "#f6f3ee",
+          "#ffffff"
+        ],
+        "mono": true,
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 34,
+      "id": "cinema-sepia",
+      "name": "Điện ảnh – Sepia",
+      "family": "cinema",
+      "group": "Điện ảnh",
+      "variant": "Sepia",
+      "description": "Nền tối như rạp phim, dải phim chạy hai bên, đếm ngược 3-2-1 trước khi ảnh hiện, vé xem phim",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"cinema\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "FilmStrip",
+          "FilmLeader",
+          "Ticket"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f6f3ee",
+        "surface": "#ffffff",
+        "ink": "#1c1a17",
+        "muted": "#68625a",
+        "accent": "#7a5f31",
+        "deep": "#2a1d13",
+        "onDeep": "#efe6d4",
+        "gold": "#dcb57a",
+        "wash": [
+          "#f6f3ee",
+          "#ffffff"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 35,
+      "id": "cinema-velvet",
+      "name": "Điện ảnh – Đỏ nhung",
+      "family": "cinema",
+      "group": "Điện ảnh",
+      "variant": "Đỏ nhung",
+      "description": "Nền tối như rạp phim, dải phim chạy hai bên, đếm ngược 3-2-1 trước khi ảnh hiện, vé xem phim",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"cinema\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "FilmStrip",
+          "FilmLeader",
+          "Ticket"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f6f3ee",
+        "surface": "#ffffff",
+        "ink": "#1c1a17",
+        "muted": "#68625a",
+        "accent": "#8c1d2b",
+        "deep": "#3a0b13",
+        "onDeep": "#efe6d4",
+        "gold": "#e3c27f",
+        "wash": [
+          "#f6f3ee",
+          "#ffffff"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 36,
+      "id": "cinema-midnight",
+      "name": "Điện ảnh – Xanh đêm",
+      "family": "cinema",
+      "group": "Điện ảnh",
+      "variant": "Xanh đêm",
+      "description": "Nền tối như rạp phim, dải phim chạy hai bên, đếm ngược 3-2-1 trước khi ảnh hiện, vé xem phim",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"cinema\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "FilmStrip",
+          "FilmLeader",
+          "Ticket"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f6f3ee",
+        "surface": "#ffffff",
+        "ink": "#1c1a17",
+        "muted": "#68625a",
+        "accent": "#3a5277",
+        "deep": "#0f1a2b",
+        "onDeep": "#efe6d4",
+        "gold": "#c9d6ea",
+        "wash": [
+          "#f6f3ee",
+          "#ffffff"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "sparkle"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 37,
+      "id": "lantern-red",
+      "name": "Song hỷ đèn lồng – Đỏ son",
+      "family": "lantern",
+      "group": "Song hỷ đèn lồng",
+      "variant": "Đỏ son",
+      "description": "Đèn lồng đung đưa, vòng mây quanh chữ Song Hỷ, mây lành trôi, ảnh khung tròn cửa trăng",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"lantern\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Lantern",
+          "AuspiciousCloud",
+          "CloudRing",
+          "DoubleHappiness"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdf5ea",
+        "surface": "#fffaf2",
+        "ink": "#3a1210",
+        "muted": "#7a564c",
+        "accent": "#b3201d",
+        "deep": "#a51b18",
+        "onDeep": "#fff1d6",
+        "gold": "#f2c464",
+        "wash": [
+          "#fdf5ea",
+          "#fffaf2"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "confetti"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 38,
+      "id": "lantern-deep",
+      "name": "Song hỷ đèn lồng – Đỏ đậm",
+      "family": "lantern",
+      "group": "Song hỷ đèn lồng",
+      "variant": "Đỏ đậm",
+      "description": "Đèn lồng đung đưa, vòng mây quanh chữ Song Hỷ, mây lành trôi, ảnh khung tròn cửa trăng",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"lantern\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Lantern",
+          "AuspiciousCloud",
+          "CloudRing",
+          "DoubleHappiness"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdf5ea",
+        "surface": "#fffaf2",
+        "ink": "#3a1210",
+        "muted": "#7a564c",
+        "accent": "#7d1015",
+        "deep": "#6a0d12",
+        "onDeep": "#fff1d6",
+        "gold": "#e8bd5c",
+        "wash": [
+          "#fdf5ea",
+          "#fffaf2"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "confetti"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 39,
+      "id": "lantern-peach",
+      "name": "Song hỷ đèn lồng – Hồng đào",
+      "family": "lantern",
+      "group": "Song hỷ đèn lồng",
+      "variant": "Hồng đào",
+      "description": "Đèn lồng đung đưa, vòng mây quanh chữ Song Hỷ, mây lành trôi, ảnh khung tròn cửa trăng",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"lantern\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Lantern",
+          "AuspiciousCloud",
+          "CloudRing",
+          "DoubleHappiness"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#fdf5ea",
+        "surface": "#fffaf2",
+        "ink": "#3a1210",
+        "muted": "#7a564c",
+        "accent": "#b8435a",
+        "deep": "#b23a52",
+        "onDeep": "#fff1d6",
+        "gold": "#ffd78a",
+        "wash": [
+          "#fdf5ea",
+          "#fffaf2"
+        ],
+        "deepHero": true,
+        "nameStyle": "caps"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "confetti"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 40,
+      "id": "riviera-blue",
+      "name": "Địa Trung Hải – Lam biển",
+      "family": "riviera",
+      "group": "Địa Trung Hải",
+      "variant": "Lam biển",
+      "description": "Viền gạch men hoạ tiết, mái hiên kẻ sọc lay nhẹ, cổng vòm trắng, cành chanh",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"riviera\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Awning",
+          "TileBand",
+          "LemonSprig"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f7f8fa",
+        "surface": "#ffffff",
+        "ink": "#16243a",
+        "muted": "#56637a",
+        "accent": "#1f4f8f",
+        "deep": "#1f4f8f",
+        "onDeep": "#fdf6e6",
+        "gold": "#e6b422",
+        "wash": [
+          "#f7f8fa",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "petal"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 41,
+      "id": "riviera-teal",
+      "name": "Địa Trung Hải – Xanh ngọc",
+      "family": "riviera",
+      "group": "Địa Trung Hải",
+      "variant": "Xanh ngọc",
+      "description": "Viền gạch men hoạ tiết, mái hiên kẻ sọc lay nhẹ, cổng vòm trắng, cành chanh",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"riviera\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Awning",
+          "TileBand",
+          "LemonSprig"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f7f8fa",
+        "surface": "#ffffff",
+        "ink": "#13302f",
+        "muted": "#56637a",
+        "accent": "#1d6b72",
+        "deep": "#1f4f8f",
+        "onDeep": "#fdf6e6",
+        "gold": "#e6b422",
+        "wash": [
+          "#f7f8fa",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "petal"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    },
+    {
+      "index": 42,
+      "id": "riviera-terracotta",
+      "name": "Địa Trung Hải – Đất nung",
+      "family": "riviera",
+      "group": "Địa Trung Hải",
+      "variant": "Đất nung",
+      "description": "Viền gạch men hoạ tiết, mái hiên kẻ sọc lay nhẹ, cổng vòm trắng, cành chanh",
+      "status": "published",
+      "source": "ORIGINAL",
+      "definedIn": "src/lib/invitation.ts#TEMPLATES",
+      "entry": {
+        "renderer": "src/components/invitation/invitation-view.tsx#InvitationView",
+        "hero": "src/components/invitation/families.tsx#Hero (case \"riviera\")",
+        "openingDecor": "src/components/invitation/families.tsx#EnvelopeDecor / EnvelopeMark",
+        "sectionTitle": "src/components/invitation/families.tsx#SectionTitle / TitleMark"
+      },
+      "components": {
+        "shared": [
+          "Opening",
+          "Particles",
+          "HeroPhoto",
+          "Names",
+          "SectionTitle",
+          "EventCalendar",
+          "EventCard",
+          "AlbumViewer",
+          "RsvpForm",
+          "WishBook",
+          "MusicButton"
+        ],
+        "art": [
+          "Awning",
+          "TileBand",
+          "LemonSprig"
+        ]
+      },
+      "css": [
+        "src/app/globals.css (.inv-*, .env-*, .cur-*, .gate-*, .book-*, .scr-*, biến --inv-*)"
+      ],
+      "theme": {
+        "bg": "#f7f8fa",
+        "surface": "#ffffff",
+        "ink": "#3a1d12",
+        "muted": "#56637a",
+        "accent": "#b0532c",
+        "deep": "#1f4f8f",
+        "onDeep": "#fdf6e6",
+        "gold": "#6f8f3a",
+        "wash": [
+          "#f7f8fa",
+          "#ffffff"
+        ],
+        "deepHero": false,
+        "nameStyle": "script"
+      },
+      "fonts": [
+        "Cormorant Garamond (display)",
+        "Be Vietnam Pro (body)",
+        "Dancing Script (script)"
+      ],
+      "assets": {
+        "images": "Không có file ảnh riêng – hoạ tiết là SVG inline; ảnh cưới lấy từ album của thiệp (Photo, /api/photos/[id]/[size])",
+        "audio": "Nhạc tải lên theo thiệp (STORAGE_DIR/music, /api/music/[file])"
+      },
+      "defaults": {
+        "particleAuto": "petal"
+      },
+      "configuration": "Invitation.template (id) + Invitation.accent (ghi đè màu nhấn) + Invitation.effects (JSON)",
+      "route": "/thiep/[slug]",
+      "preview": "Trình chỉnh sửa /admin/thiep/[id] – <InvitationView mode=\"preview\"> trong khung điện thoại",
+      "invitationsUsing": 0
+    }
+  ]
+}

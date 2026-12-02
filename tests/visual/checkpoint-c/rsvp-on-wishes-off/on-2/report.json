@@ -1,0 +1,322 @@
+{
+  "base": "http://localhost:3137",
+  "slug": "minh-quan-thu-ha-2",
+  "shots": [
+    "1920x1080",
+    "1440x900",
+    "1280x800",
+    "390x844",
+    "375x812",
+    "360x800"
+  ],
+  "errors": [],
+  "blocked": 6,
+  "dom": {
+    "1920x1080": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 496,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1300,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Khoảnh khắc của chúng mình",
+          "height": 877,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 666,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 4438,
+      "sumOfSections": 4438,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "1440x900": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 496,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1300,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Khoảnh khắc của chúng mình",
+          "height": 877,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 666,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 4438,
+      "sumOfSections": 4438,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "1280x800": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 496,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1300,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Khoảnh khắc của chúng mình",
+          "height": 877,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 666,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 4438,
+      "sumOfSections": 4438,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "390x844": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 544,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1253,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Khoảnh khắc của chúng mình",
+          "height": 790,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 686,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 4372,
+      "sumOfSections": 4372,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "375x812": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 544,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1242,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Khoảnh khắc của chúng mình",
+          "height": 768,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 686,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 4339,
+      "sumOfSections": 4339,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "360x800": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 544,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1230,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Khoảnh khắc của chúng mình",
+          "height": 747,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 686,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 4307,
+      "sumOfSections": 4307,
+      "overflowX": false,
+      "hasLayoutProp": true
+    }
+  }
+}

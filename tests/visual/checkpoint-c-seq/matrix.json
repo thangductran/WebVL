@@ -1,0 +1,125 @@
+[
+  {
+    "id": "opening-curtain",
+    "group": "Opening",
+    "verdict": "PASS",
+    "note": "lệch lần 1 → lần 2 1440x900-2-open.png:12705 1440x900-3-full.png:43553 · DOM ON=OFF",
+    "sections": "header › Lễ thành hôn › Sự kiện cưới › Khoảnh khắc của chúng mình › Xác nhận tham dự › Sổ lời chúc › footer",
+    "diff1": [
+      {
+        "file": "375x812-3-full.png",
+        "size": "375x4952",
+        "diffPixels": 7091,
+        "diffPixelsOver8": 0,
+        "pct": 0.3819
+      }
+    ],
+    "noise": {
+      "attempt1": [
+        "375x812-3-full.png:7091"
+      ],
+      "attempt2": [
+        "1440x900-2-open.png:12705",
+        "1440x900-3-full.png:43553"
+      ],
+      "repeatedIdentically": [],
+      "anyOver8": false
+    },
+    "errors": []
+  },
+  {
+    "id": "opening-gate",
+    "group": "Opening",
+    "verdict": "PASS",
+    "note": "0 điểm khác · DOM ON=OFF",
+    "sections": "header › Lễ thành hôn › Sự kiện cưới › Khoảnh khắc của chúng mình › Xác nhận tham dự › Sổ lời chúc › footer",
+    "diff1": [],
+    "noise": null,
+    "errors": []
+  },
+  {
+    "id": "opening-book",
+    "group": "Opening",
+    "verdict": "PASS",
+    "note": "lệch lần 1 → lần 2 1280x800-2-open.png:12705 1280x800-3-full.png:43553 · DOM ON=OFF",
+    "sections": "header › Lễ thành hôn › Sự kiện cưới › Khoảnh khắc của chúng mình › Xác nhận tham dự › Sổ lời chúc › footer",
+    "diff1": [
+      {
+        "file": "360x800-2-open.png",
+        "size": "360x800",
+        "diffPixels": 12705,
+        "diffPixelsOver8": 0,
+        "pct": 4.4115
+      },
+      {
+        "file": "360x800-3-full.png",
+        "size": "360x4920",
+        "diffPixels": 29544,
+        "diffPixelsOver8": 0,
+        "pct": 1.668
+      }
+    ],
+    "noise": {
+      "attempt1": [
+        "360x800-2-open.png:12705",
+        "360x800-3-full.png:29544"
+      ],
+      "attempt2": [
+        "1280x800-2-open.png:12705",
+        "1280x800-3-full.png:43553"
+      ],
+      "repeatedIdentically": [],
+      "anyOver8": false
+    },
+    "errors": []
+  },
+  {
+    "id": "accent-8b0000",
+    "group": "Accent",
+    "verdict": "PASS",
+    "note": "0 điểm khác · DOM ON=OFF",
+    "sections": "header › Lễ thành hôn › Sự kiện cưới › Khoảnh khắc của chúng mình › Xác nhận tham dự › Sổ lời chúc › footer",
+    "diff1": [],
+    "noise": null,
+    "errors": []
+  },
+  {
+    "id": "accent-2563eb",
+    "group": "Accent",
+    "verdict": "PASS",
+    "note": "lệch lần 1 → lần 2 1280x800-3-full.png:34 360x800-2-open.png:12705 360x800-3-full.png:29544 · DOM ON=OFF",
+    "sections": "header › Lễ thành hôn › Sự kiện cưới › Khoảnh khắc của chúng mình › Xác nhận tham dự › Sổ lời chúc › footer",
+    "diff1": [
+      {
+        "file": "1440x900-3-full.png",
+        "size": "1440x5051",
+        "diffPixels": 35,
+        "diffPixelsOver8": 0,
+        "pct": 0.0005
+      }
+    ],
+    "noise": {
+      "attempt1": [
+        "1440x900-3-full.png:35"
+      ],
+      "attempt2": [
+        "1280x800-3-full.png:34",
+        "360x800-2-open.png:12705",
+        "360x800-3-full.png:29544"
+      ],
+      "repeatedIdentically": [],
+      "anyOver8": false
+    },
+    "errors": []
+  },
+  {
+    "id": "album-many-12",
+    "group": "Album",
+    "verdict": "PASS",
+    "note": "0 điểm khác · DOM ON=OFF",
+    "sections": "header › Lễ thành hôn › Sự kiện cưới › Khoảnh khắc của chúng mình › Xác nhận tham dự › Sổ lời chúc › footer",
+    "diff1": [],
+    "noise": null,
+    "errors": []
+  }
+]

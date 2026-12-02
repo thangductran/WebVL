@@ -1,0 +1,84 @@
+{
+  "$comment": "Biểu diễn webvl-template@1 của mẫu playful-red ĐÚNG NHƯ giao diện hiện tại. Viết tay từ src/lib/invitation.ts (family 'playful'), components/invitation/invitation-view.tsx và lib/template/defaults.ts – không sinh bằng adapter. scripts/check-templates.ts so sánh adapter với file này.",
+  "id": "playful-red",
+  "version": "webvl-template@1",
+  "name": "Dễ thương – Đỏ",
+  "family": "playful",
+  "status": "published",
+  "theme": {
+    "colors": {
+      "primary": "#c63a3a",
+      "secondary": "#c63a3a",
+      "onSecondary": "#fdf6e6",
+      "accent": "#c63a3a",
+      "background": "#fff6f4",
+      "surface": "#ffffff",
+      "text": "#3a2326",
+      "muted": "#765c5f",
+      "wash": ["#ffd9d4", "#ffe9c7"]
+    },
+    "fonts": { "heading": "cormorant", "body": "be-vietnam", "script": "dancing" },
+    "spacing": { "sectionX": "1.5rem", "sectionY": "4rem", "content": "2rem", "element": "0.75rem" },
+    "radius": { "sm": "0.375rem", "md": "0.75rem", "lg": "1rem", "full": "9999px" },
+    "ornament": { "style": "playful", "enabled": true, "config": {} }
+  },
+  "sections": [
+    { "id": "hero", "type": "hero", "enabled": true, "order": 10, "config": {}, "style": {} },
+    {
+      "id": "invitation",
+      "type": "invitation",
+      "enabled": true,
+      "order": 20,
+      "config": { "eyebrow": "Trân trọng báo tin", "title": "Lễ thành hôn", "showFamilies": true },
+      "style": {}
+    },
+    {
+      "id": "events",
+      "type": "events",
+      "enabled": true,
+      "order": 30,
+      "config": {
+        "eyebrow": "Thời gian · Địa điểm",
+        "title": "Sự kiện cưới",
+        "calendar": "first-event",
+        "countdown": true,
+        "map": "embed",
+        "hideWhenEmpty": true
+      },
+      "style": {}
+    },
+    {
+      "id": "album",
+      "type": "album",
+      "enabled": true,
+      "order": 40,
+      "config": { "eyebrow": "Album", "title": "Khoảnh khắc của chúng mình", "layout": "grid", "hideWhenEmpty": true },
+      "style": {}
+    },
+    { "id": "rsvp", "type": "rsvp", "enabled": true, "order": 50, "config": { "eyebrow": "RSVP", "title": "Xác nhận tham dự" }, "style": {} },
+    { "id": "wishes", "type": "wishes", "enabled": true, "order": 60, "config": { "eyebrow": "Guestbook", "title": "Sổ lời chúc" }, "style": {} },
+    {
+      "id": "footer",
+      "type": "footer",
+      "enabled": true,
+      "order": 70,
+      "config": { "thanks": "Cảm ơn bạn!", "showNames": true, "showCredit": true },
+      "style": {}
+    }
+  ],
+  "settings": { "familyOptions": {} },
+  "effects": {
+    "opening": { "style": "envelope" },
+    "particles": { "style": "auto" },
+    "hero": { "photo": "kenburns", "names": "auto" },
+    "reveal": { "heroSequence": true, "onScroll": true },
+    "music": { "trigger": "auto", "showToggle": true }
+  },
+  "metadata": {
+    "group": "Dễ thương",
+    "variant": "Đỏ",
+    "description": "Tim và hoa giấy, khung ảnh bo tròn, chữ viết tay",
+    "source": "ORIGINAL",
+    "derivedFrom": "legacy:playful-red"
+  }
+}

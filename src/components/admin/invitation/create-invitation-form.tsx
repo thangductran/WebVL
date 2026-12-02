@@ -3,8 +3,16 @@
 import { useActionState } from "react";
 import { createInvitation } from "@/app/actions/invitation";
 import { TEMPLATES, templateGroups } from "@/lib/invitation";
+import { ZL_PREFIX } from "@/lib/zl/overrides";
 
-export function CreateInvitationForm() {
+type Props = {
+  /** Mẫu ZenLove đã nhập trên máy chủ (STORAGE_DIR/zl-templates) */
+  zlTemplates: { id: string; name: string }[];
+  /** Chọn sẵn mẫu (vd. từ thư viện mẫu ZenLove: ?mau=zl:<id>) */
+  defaultTemplate?: string;
+};
+
+export function CreateInvitationForm({ zlTemplates, defaultTemplate }: Props) {
   const [state, formAction, pending] = useActionState(createInvitation, null);
   return (
     <form action={formAction} className="grid gap-6 md:grid-cols-[1fr_1fr_200px_auto] md:items-end">
@@ -18,7 +26,7 @@ export function CreateInvitationForm() {
       </label>
       <label className="block">
         <span className="label text-muted">Mẫu</span>
-        <select name="template" defaultValue={TEMPLATES[0].id} className="field-input">
+        <select name="template" defaultValue={defaultTemplate ?? TEMPLATES[0].id} className="field-input">
           {templateGroups().map(({ group, items }) => (
             <optgroup key={group} label={group}>
               {items.map((t) => (
@@ -28,6 +36,15 @@ export function CreateInvitationForm() {
               ))}
             </optgroup>
           ))}
+          {zlTemplates.length > 0 && (
+            <optgroup label="Mẫu ZenLove">
+              {zlTemplates.map((t) => (
+                <option key={t.id} value={`${ZL_PREFIX}${t.id}`}>
+                  ZenLove – {t.name}
+                </option>
+              ))}
+            </optgroup>
+          )}
         </select>
       </label>
       <button

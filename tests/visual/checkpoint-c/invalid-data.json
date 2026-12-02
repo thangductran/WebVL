@@ -1,0 +1,267 @@
+[
+  {
+    "id": "template-empty",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "other",
+      "accentVar": "#876a34",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "other",
+      "accentVar": "#876a34",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    }
+  },
+  {
+    "id": "template-unknown",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "other",
+      "accentVar": "#876a34",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "other",
+      "accentVar": "#876a34",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    }
+  },
+  {
+    "id": "template-path-traversal",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "other",
+      "accentVar": "#876a34",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "other",
+      "accentVar": "#876a34",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    }
+  },
+  {
+    "id": "template-javascript",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "other",
+      "accentVar": "#876a34",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "other",
+      "accentVar": "#876a34",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    }
+  },
+  {
+    "id": "accent-javascript",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "javascript:alert(1)",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": true
+    }
+  },
+  {
+    "id": "accent-css-injection",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "red",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": true
+    }
+  },
+  {
+    "id": "effects-broken-json",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": true
+    }
+  },
+  {
+    "id": "effects-not-object",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": true
+    }
+  },
+  {
+    "id": "effects-html",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": false,
+      "hasLayout": true
+    }
+  },
+  {
+    "id": "guest-xss",
+    "verdict": "PASS",
+    "off": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": true,
+      "hasLayout": false
+    },
+    "on": {
+      "status": 200,
+      "dialogs": [],
+      "errors": [],
+      "family": "playful",
+      "accentVar": "#c63a3a",
+      "injectedImg": false,
+      "injectedScript": false,
+      "guestText": true,
+      "hasLayout": true
+    }
+  },
+  {
+    "id": "server-log",
+    "verdict": "PASS",
+    "leaked": []
+  }
+]

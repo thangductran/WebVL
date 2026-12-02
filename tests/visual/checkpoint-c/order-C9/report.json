@@ -1,0 +1,280 @@
+{
+  "base": "http://localhost:3140",
+  "slug": "minh-quan-thu-ha-2",
+  "shots": [
+    "1920x1080",
+    "1440x900",
+    "1280x800",
+    "390x844",
+    "375x812",
+    "360x800"
+  ],
+  "errors": [],
+  "blocked": 6,
+  "dom": {
+    "1920x1080": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1300,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 496,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 666,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 3561,
+      "sumOfSections": 3561,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "1440x900": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1300,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 496,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 666,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 3561,
+      "sumOfSections": 3561,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "1280x800": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1300,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 496,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 666,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 3561,
+      "sumOfSections": 3561,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "390x844": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1253,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 544,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 686,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 3582,
+      "sumOfSections": 3582,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "375x812": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1242,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 544,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 686,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 3571,
+      "sumOfSections": 3571,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "360x800": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1230,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 544,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 686,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 3560,
+      "sumOfSections": 3560,
+      "overflowX": false,
+      "hasLayoutProp": true
+    }
+  }
+}

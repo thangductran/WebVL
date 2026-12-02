@@ -4,9 +4,12 @@ import { mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import type { Invitation } from "@prisma/client";
 import { db } from "./db";
+import { qrUrl, removeQrFile } from "./gift-qr";
 import { DEFAULT_EFFECTS, getTemplate, parseEffects, parseEventsJson, type InvitationContent, type InvitationView } from "./invitation";
 import { photoViewSelect, removePhotoFiles } from "./photos";
 import { slugify } from "./slug";
+import { isZlTemplate } from "./zl/overrides";
+import type { ZlInvitationData } from "./zl/render";
 
 /** Album chứa ảnh riêng của thiệp – category này không có trang công khai */
 export const INVITATION_ALBUM_CATEGORY = "invitation";
@@ -50,7 +53,7 @@ function readEffects(inv: Invitation) {
 
 export function toContent(inv: Invitation): InvitationContent {
   return {
-    template: getTemplate(inv.template).id,
+    template: isZlTemplate(inv.template) ? inv.template : getTemplate(inv.template).id,
     accent: inv.accent,
     groomName: inv.groomName,
     brideName: inv.brideName,
@@ -61,6 +64,25 @@ export function toContent(inv: Invitation): InvitationContent {
     rsvpEnabled: inv.rsvpEnabled,
     wishesEnabled: inv.wishesEnabled,
     effects: readEffects(inv),
+  };
+}
+
+/** Dữ liệu thiệp đổ vào mẫu ZenLove (chữ có liên kết, ảnh album, nhạc, RSVP/lời chúc); phần sửa tay nằm ở templateData */
+export async function loadZlInvitationData(inv: Invitation): Promise<ZlInvitationData> {
+  const view = await loadInvitationView(inv);
+  return {
+    slug: inv.slug,
+    groomName: inv.groomName,
+    brideName: inv.brideName,
+    groomFamily: inv.groomFamily,
+    brideFamily: inv.brideFamily,
+    events: view.events,
+    musicUrl: view.musicUrl,
+    rsvpEnabled: inv.rsvpEnabled,
+    wishesEnabled: inv.wishesEnabled,
+    photos: view.photos,
+    coverId: view.cover?.id ?? null,
+    giftQr: { groom: qrUrl(inv.giftQrGroom), bride: qrUrl(inv.giftQrBride) },
   };
 }
 
@@ -92,7 +114,7 @@ export async function ensureMusicDir() {
   await mkdir(musicDir(), { recursive: true });
 }
 
-/** Xoá thiệp + album ảnh riêng + file ảnh + file nhạc */
+/** Xoá thiệp + album ảnh riêng + file ảnh + file nhạc + ảnh QR mừng cưới */
 export async function deleteInvitationCompletely(id: string) {
   const inv = await db.invitation.findUnique({ where: { id } });
   if (!inv) return;
@@ -103,4 +125,6 @@ export async function deleteInvitationCompletely(id: string) {
   ]);
   await removePhotoFiles(photos.map((p) => p.id));
   await removeMusicFile(inv.musicFile);
+  await removeQrFile(inv.giftQrGroom);
+  await removeQrFile(inv.giftQrBride);
 }

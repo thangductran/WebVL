@@ -1,0 +1,698 @@
+[
+  {
+    "case": "envelope/auto/1440",
+    "verdict": "PASS",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.61796,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.601741,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0
+    },
+    "finalDiff": {
+      "diffPixels": 0,
+      "over8": 0
+    }
+  },
+  {
+    "case": "envelope/auto/390",
+    "verdict": "CHECK",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.601087,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0002
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.584823,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0002
+    },
+    "finalDiff": {
+      "diffPixels": 12705,
+      "over8": 0
+    }
+  },
+  {
+    "case": "curtain/auto/1440",
+    "verdict": "PASS",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.567007,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0001
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.601562,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0001
+    },
+    "finalDiff": {
+      "diffPixels": 0,
+      "over8": 0
+    }
+  },
+  {
+    "case": "curtain/auto/390",
+    "verdict": "PASS",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.602088,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0007
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.601394,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0007
+    },
+    "finalDiff": {
+      "diffPixels": 0,
+      "over8": 0
+    }
+  },
+  {
+    "case": "gate/auto/1440",
+    "verdict": "PASS",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.601305,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0002
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.601504,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0002
+    },
+    "finalDiff": {
+      "diffPixels": 0,
+      "over8": 0
+    }
+  },
+  {
+    "case": "gate/auto/390",
+    "verdict": "PASS",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.549101,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0014
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.584883,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0014
+    },
+    "finalDiff": {
+      "diffPixels": 0,
+      "over8": 0
+    }
+  },
+  {
+    "case": "book/auto/1440",
+    "verdict": "PASS",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.548711,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0001
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.633434,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0001
+    },
+    "finalDiff": {
+      "diffPixels": 0,
+      "over8": 0
+    }
+  },
+  {
+    "case": "book/auto/390",
+    "verdict": "CHECK",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.601471,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0005
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.565268,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0004
+    },
+    "finalDiff": {
+      "diffPixels": 12705,
+      "over8": 0
+    }
+  },
+  {
+    "case": "scroll/auto/1440",
+    "verdict": "PASS",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.618125,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.602132,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0
+    },
+    "finalDiff": {
+      "diffPixels": 0,
+      "over8": 0
+    }
+  },
+  {
+    "case": "scroll/auto/390",
+    "verdict": "CHECK",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.567137,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 16,
+      "particlesMoving": true,
+      "revealMid": 0.634079,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0
+    },
+    "finalDiff": {
+      "diffPixels": 12705,
+      "over8": 0
+    }
+  },
+  {
+    "case": "envelope/none/1440",
+    "verdict": "PASS",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 0,
+      "particlesMoving": false,
+      "revealMid": 0.601711,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 0,
+      "particlesMoving": false,
+      "revealMid": 0.601633,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0
+    },
+    "finalDiff": {
+      "diffPixels": 0,
+      "over8": 0
+    }
+  },
+  {
+    "case": "envelope/none/390",
+    "verdict": "PASS",
+    "off": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 0,
+      "particlesMoving": false,
+      "revealMid": 0.567473,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0002
+    },
+    "on": {
+      "errors": [],
+      "overlayAtLoad": 1,
+      "overlayAfter": 0,
+      "heroAnimating": true,
+      "namesAnimation": "inv-write",
+      "particles": 0,
+      "particlesMoving": false,
+      "revealMid": 0.585254,
+      "revealDone": {
+        "visible": true,
+        "opacity": 1
+      },
+      "sections": [
+        "header:",
+        "section:Lễ thành hôn",
+        "section:Sự kiện cưới",
+        "section:Khoảnh khắc của chúng mình",
+        "section:Xác nhận tham dự",
+        "section:Sổ lời chúc",
+        "footer:"
+      ],
+      "overflowX": false,
+      "cls": 0.0002
+    },
+    "finalDiff": {
+      "diffPixels": 0,
+      "over8": 0
+    }
+  }
+]

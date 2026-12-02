@@ -1,3 +1,4 @@
+import type { PhotoView } from "./photo-urls";
 import { SITE } from "./site";
 
 export type FacebookPage = {
@@ -18,7 +19,7 @@ export type Category = {
   /** Tiêu đề lớn + dòng chữ nghiêng ở phần giới thiệu trang danh mục. */
   headline: string;
   tagline: string;
-  /** Ảnh nền cổng trang chủ (public). Thay bằng ảnh thật của studio, tỷ lệ dọc, ≥ 2000px. */
+  /** Ảnh nền mặc định (public) – dùng khi admin chưa chọn ảnh bìa từ album. Tỷ lệ dọc, ≥ 2000px. */
   cover: string;
   /** Fanpage nguồn để đồng bộ ảnh. Không có = admin chỉ upload thủ công. */
   facebook?: FacebookPage;
@@ -28,7 +29,7 @@ export const CATEGORIES: readonly Category[] = [
   {
     slug: "anh-cuoi",
     index: "01",
-    title: "Ảnh cưới",
+    title: "Wedding",
     eyebrow: "Wedding Photography",
     description:
       "Lưu giữ câu chuyện tình yêu qua ống kính tinh tế, tối giản và trọn vẹn cảm xúc tự nhiên.",
@@ -43,26 +44,9 @@ export const CATEGORIES: readonly Category[] = [
     },
   },
   {
-    slug: "make-up",
-    index: "02",
-    title: "Make up",
-    eyebrow: "Bridal & Beauty",
-    description:
-      "Nét đẹp trong trẻo, lớp nền mỏng nhẹ tự nhiên – phong cách trang điểm cho cô dâu hiện đại.",
-    headline: "Vẻ đẹp trong trẻo",
-    tagline: "tôn vinh nét riêng của bạn",
-    cover: "/images/categories/make-up.jpg",
-    facebook: {
-      url: "https://www.facebook.com/ngocxinhmakeupacademy/",
-      name: "Ngọc Xinh Make Up - Academy",
-      label: "Makeup",
-      tokenEnv: "FB_TOKEN_MAKE_UP",
-    },
-  },
-  {
     slug: "concept",
-    index: "03",
-    title: "Ảnh concept",
+    index: "02",
+    title: "Concept",
     eyebrow: "Fine Art Concept",
     description:
       "Không gian sáng tạo độc bản, nơi ánh sáng và cảm hứng nghệ thuật giao thoa trong từng khung hình.",
@@ -76,7 +60,27 @@ export const CATEGORIES: readonly Category[] = [
       tokenEnv: "FB_TOKEN_CONCEPT",
     },
   },
+  {
+    slug: "make-up",
+    index: "03",
+    title: "Academy",
+    eyebrow: "Makeup Academy",
+    description:
+      "Nét đẹp trong trẻo, lớp nền mỏng nhẹ tự nhiên – phong cách trang điểm cho cô dâu hiện đại.",
+    headline: "Vẻ đẹp trong trẻo",
+    tagline: "tôn vinh nét riêng của bạn",
+    cover: "/images/categories/make-up.jpg",
+    facebook: {
+      url: "https://www.facebook.com/ngocxinhmakeupacademy/",
+      name: "Ngọc Xinh Make Up - Academy",
+      label: "Makeup",
+      tokenEnv: "FB_TOKEN_MAKE_UP",
+    },
+  },
 ];
+
+/** Ảnh bìa hạng mục: ảnh admin chọn từ album, hoặc ảnh mặc định trong public/ */
+export type CoverSource = { photo: PhotoView } | { src: string };
 
 export function getCategory(slug: string) {
   return CATEGORIES.find((c) => c.slug === slug);

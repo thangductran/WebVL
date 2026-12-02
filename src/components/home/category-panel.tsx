@@ -1,31 +1,28 @@
-import Image from "next/image";
 import { ViewTransition } from "@/lib/view-transition";
 import { ArrowIcon } from "@/components/site/arrow-icon";
 import { TransitionLink } from "@/components/site/transition-link";
-import type { Category } from "@/lib/categories";
+import { CoverImage } from "@/components/gallery/cover-image";
+import type { Category, CoverSource } from "@/lib/categories";
 
-type Props = { category: Category; hasCover: boolean; delay: number };
+type Props = { category: Category; cover: CoverSource | null; delay: number };
 
 /**
  * Khối hạng mục trên trang chủ. Hiệu ứng hover chỉ dùng transform/opacity (xem .panel-* trong globals.css):
  * ảnh khối đang rê thu về kích thước gốc, các khối còn lại tối đi.
  */
-export function CategoryPanel({ category, hasCover, delay }: Props) {
+export function CategoryPanel({ category, cover, delay }: Props) {
   return (
     <TransitionLink
       href={`/${category.slug}`}
       type="nav-forward"
       style={{ "--delay": `${delay}s` } as React.CSSProperties}
       className={`panel panel-reveal group relative isolate flex min-h-[34svh] flex-1 overflow-hidden outline-none md:min-h-0
-                 ${hasCover ? "bg-surface" : "bg-linear-to-b from-[#857a6f] to-[#5c534a]"}`}
+                 ${cover ? "bg-surface" : "bg-linear-to-b from-[#857a6f] to-[#5c534a]"}`}
     >
-      {hasCover && (
+      {cover && (
         <ViewTransition name={`cover-${category.slug}`} share="morph" default="none">
-          <Image
-            src={category.cover}
-            alt=""
-            fill
-            priority
+          <CoverImage
+            cover={cover}
             sizes="(min-width: 768px) 45vw, 100vw"
             className="-z-20 object-cover object-[50%_22%] transition-transform duration-1600 ease-lux will-change-transform
                        pointer-fine:scale-[1.04] pointer-fine:group-hover:scale-100 group-focus-visible:scale-100"

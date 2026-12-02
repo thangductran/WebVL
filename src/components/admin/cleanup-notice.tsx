@@ -4,7 +4,7 @@ import { formatBytes } from "@/lib/bytes";
 import { cleanupNotice } from "@/lib/cleanup";
 
 /** Nhắc admin hằng tháng: có thiệp cũ nên xoá để giải phóng dung lượng */
-export async function CleanupNotice() {
+export async function CleanupNotice({ canEdit }: { canEdit: boolean }) {
   const notice = await cleanupNotice();
   if (!notice) return null;
   return (
@@ -21,11 +21,13 @@ export async function CleanupNotice() {
         <Link href="/admin/don-dep" className="label rounded-full bg-ink px-5 py-2.5 text-paper transition-colors hover:bg-gold">
           Xem &amp; dọn
         </Link>
-        <form action={dismissCleanupNotice}>
-          <button type="submit" className="label cursor-pointer text-muted transition-colors hover:text-ink">
-            Nhắc lại tháng sau
-          </button>
-        </form>
+        {canEdit && (
+          <form action={dismissCleanupNotice}>
+            <button type="submit" className="label cursor-pointer text-muted transition-colors hover:text-ink">
+              Nhắc lại tháng sau
+            </button>
+          </form>
+        )}
       </div>
     </div>
   );

@@ -3,12 +3,14 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "./db";
+import { userPermissions, type Permission } from "./permissions";
 
 const COOKIE = "nx_session";
 const MAX_AGE = 60 * 60 * 24 * 30;
 
-export type Role = "VIEWER" | "ADMIN";
+export type Role = "VIEWER" | "STAFF" | "ADMIN";
 export type Session = { userId: string; name: string; role: Role };
+export type StaffSession = Session & { permissions: Permission[] };
 
 function secret() {
   const value = process.env.AUTH_SECRET;
@@ -46,28 +48,48 @@ export async function getSession(): Promise<Session | null> {
     return {
       userId: payload.sub,
       name: String(payload.name ?? ""),
-      role: payload.role === "ADMIN" ? "ADMIN" : "VIEWER",
+      role: payload.role === "ADMIN" ? "ADMIN" : payload.role === "STAFF" ? "STAFF" : "VIEWER",
     };
   } catch {
     return null;
   }
 }
 
-/** Quyền admin luôn được kiểm tra lại trong DB, không chỉ tin vào token. */
-export async function getAdminSession() {
+/**
+ * Vai trò và quyền luôn được đọc lại từ DB, không chỉ tin vào token.
+ * ADMIN có mọi quyền; STAFF theo `permissions`. Trả null nếu không phải nhân sự hoặc thiếu quyền.
+ */
+export async function getStaffSession(permission?: Permission): Promise<StaffSession | null> {
   const session = await getSession();
   if (!session) return null;
-  const user = await db.user.findUnique({ where: { id: session.userId }, select: { role: true } });
-  return user?.role === "ADMIN" ? session : null;
+  const user = await db.user.findUnique({ where: { id: session.userId }, select: { role: true, name: true, permissions: true } });
+  if (!user || (user.role !== "ADMIN" && user.role !== "STAFF")) return null;
+  const permissions = userPermissions(user);
+  if (permission && !permissions.includes(permission)) return null;
+  return { ...session, name: user.name, role: user.role, permissions };
 }
 
-export async function requireAdmin() {
-  const session = await getSession();
-  if (!session) redirect("/login?next=/admin");
-  const admin = await getAdminSession();
-  if (!admin) redirect("/");
-  return admin;
+/** Chưa đăng nhập → /login; không phải nhân sự → "/"; thiếu quyền → /admin kèm thông báo. */
+export async function requireStaff(permission?: Permission): Promise<StaffSession> {
+  if (!(await getSession())) redirect("/login?next=/admin");
+  const staff = await getStaffSession();
+  if (!staff) redirect("/");
+  if (permission && !staff.permissions.includes(permission)) redirect("/admin?khong-du-quyen=1");
+  return staff;
 }
+
+export const NO_PERMISSION = "Bạn không có quyền thực hiện thao tác này.";
+
+/** Server action cần quyền: ném lỗi (không redirect) để thao tác bị từ chối rõ ràng. */
+export async function assertStaff(permission: Permission): Promise<StaffSession> {
+  const staff = await getStaffSession(permission);
+  if (!staff) throw new Error(NO_PERMISSION);
+  return staff;
+}
+
+/** Nhân sự bất kỳ (ADMIN hoặc STAFF), không đòi quyền cụ thể. */
+export const getAdminSession = () => getStaffSession();
+export const requireAdmin = () => requireStaff();
 
 /** Chỉ cho phép chuyển hướng nội bộ để tránh open redirect. */
 export function safeNext(value: unknown) {

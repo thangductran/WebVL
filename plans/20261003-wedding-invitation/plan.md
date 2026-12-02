@@ -8,7 +8,6 @@
 - Nội dung: tên cô dâu/chú rể, gia đình 2 bên, lời mời, 1–3 sự kiện (ngày giờ, ngày âm lịch dạng chữ, địa điểm, bản đồ), lịch tháng + đếm ngược, album ảnh của thiệp.
 - Khách: RSVP (xác nhận tham dự), sổ lời chúc, nhạc nền (bật/tắt), tên khách trên link `?khach=`.
 - Xuất bản: link `/thiep/<slug>` + **QR của link thiệp** (tải PNG), tạo link/QR riêng theo tên khách.
-- Không sao chép ảnh/hình minh hoạ/thiết kế của chungdoi.com – chỉ tham khảo cấu trúc tính năng.
 
 ## Thiết kế
 

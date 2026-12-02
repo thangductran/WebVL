@@ -754,3 +754,10 @@ select option {
   .inv-bloom .inv-stem > path { stroke-dashoffset: 0 !important; }
   .inv-leader { display: none !important; }
 }
+
+/* Ô chữ vừa được bấm trên khung xem trước thiệp mẫu ZenLove (zl-slots-panel.tsx) */
+@keyframes adm-flash {
+  0%, 60% { border-color: var(--color-gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 30%, transparent); }
+  100% { box-shadow: none; }
+}
+.adm-flash { animation: adm-flash 1.6s ease-out; }

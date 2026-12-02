@@ -19,12 +19,12 @@ type Item = {
   bytes: number;
 };
 
-type Props = { months: number; choices: number[]; snoozed: boolean; items: Item[] };
+type Props = { canEdit: boolean; canDelete: boolean; months: number; choices: number[]; snoozed: boolean; items: Item[] };
 
 const viDate = (iso: string) =>
   new Date(iso).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric" });
 
-export function CleanupList({ months, choices, snoozed, items }: Props) {
+export function CleanupList({ canEdit, canDelete, months, choices, snoozed, items }: Props) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [status, setStatus] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -67,7 +67,7 @@ export function CleanupList({ months, choices, snoozed, items }: Props) {
           <span className="label text-muted">Nhắc thiệp đã cưới quá</span>
           <select
             value={months}
-            disabled={pending}
+            disabled={pending || !canEdit}
             onChange={(e) => changeMonths(Number(e.target.value))}
             className="cursor-pointer rounded-lg border border-line bg-card px-3 py-2 outline-none focus:border-gold"
           >
@@ -81,7 +81,7 @@ export function CleanupList({ months, choices, snoozed, items }: Props) {
         <p className="text-sm text-muted">
           {items.length} thiệp · {formatBytes(totalBytes)}
         </p>
-        {items.length > 0 && !snoozed && (
+        {items.length > 0 && !snoozed && canEdit && (
           <button
             type="button"
             disabled={pending}
@@ -105,6 +105,7 @@ export function CleanupList({ months, choices, snoozed, items }: Props) {
       ) : (
         <>
           <div className="mt-6 flex flex-wrap items-center gap-4">
+            {canDelete && (
             <label className="flex cursor-pointer items-center gap-3 text-sm">
               <input
                 type="checkbox"
@@ -114,6 +115,8 @@ export function CleanupList({ months, choices, snoozed, items }: Props) {
               />
               Chọn tất cả
             </label>
+            )}
+            {canDelete && (
             <button
               type="button"
               onClick={remove}
@@ -123,13 +126,14 @@ export function CleanupList({ months, choices, snoozed, items }: Props) {
               {pending && <span aria-hidden className="size-3.5 animate-spin rounded-full border border-current border-t-transparent" />}
               {chosen.length > 0 ? `Xoá ${chosen.length} thiệp · ${formatBytes(chosenBytes)}` : "Xoá thiệp đã chọn"}
             </button>
+            )}
           </div>
 
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {items.map((i, n) => (
               <li key={i.id} className="adm-in" style={{ animationDelay: `${Math.min(n, 10) * 40}ms` }}>
                 <label className="flex cursor-pointer flex-wrap items-center gap-x-5 gap-y-2 py-4">
-                  <input type="checkbox" checked={selected.has(i.id)} onChange={() => toggle(i.id)} className="size-4 accent-gold" />
+                  {canDelete && <input type="checkbox" checked={selected.has(i.id)} onChange={() => toggle(i.id)} className="size-4 accent-gold" />}
                   <span className="min-w-48 flex-1">
                     <span className="block font-display text-xl">
                       {i.groomName} &amp; {i.brideName}

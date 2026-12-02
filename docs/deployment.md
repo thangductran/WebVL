@@ -351,8 +351,8 @@ docker run -d --name cloudflared --restart unless-stopped --network host \
 Từ Windows (PowerShell, trong thư mục dự án):
 
 ```powershell
-.scriptsdeploy.ps1                                   # mặc định root@vn-hn.cloudcode.io.vn, cổng 30474
-.scriptsdeploy.ps1 -Server root@may-chu -Port 22      # máy chủ khác
+.\scripts\deploy.ps1                                   # mặc định root@103.179.190.74, cổng 22
+.\scripts\deploy.ps1 -Server root@may-chu -Port 2222    # máy chủ khác
 ```
 
 Script đóng gói mã nguồn → chép lên `/opt/webvl` → máy chủ chạy `scripts/redeploy.sh`: build bản mới trong lúc bản cũ vẫn phục vụ, sao lưu `dev.db` vào `/opt/webvl/backups` (giữ 10 bản), thay container (gián đoạn vài giây), chờ website trả lời; nếu bản mới lỗi thì tự quay lại bản cũ. Dữ liệu trong `data/` và `.env` giữ nguyên.
@@ -361,7 +361,20 @@ Script đóng gói mã nguồn → chép lên `/opt/webvl` → máy chủ chạy
 
 ```powershell
 ssh-keygen -t ed25519
-type $env:USERPROFILE.sshid_ed25519.pub | ssh -p 30474 root@vn-hn.cloudcode.io.vn "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh root@103.179.190.74 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
 
 Container tự chạy `prisma db push` khi khởi động nên cột/bảng mới được thêm vào CSDL. Sao lưu: chỉ cần `/opt/webvl/data` (và `.env`).
+
+Ảnh Docker build 2 giai đoạn, chạy server Next **standalone** (~560 MB/ảnh). Lúc build vẫn cần **~3 GB trống** (cài đủ thư viện + build); `redeploy.sh` tự dừng và báo nếu thiếu – giải phóng chỗ bằng `docker image rm webvl:prev` (bản dự phòng) rồi chạy lại. Máy chủ giữ 2 ảnh: đang chạy (`webvl:latest`) và dự phòng (`webvl:prev`).
+
+### 10.6. Mẫu thiệp ZenLove
+
+Mẫu không nằm trong ảnh Docker (thư mục `template/` bị loại); website đọc từ `/data/storage/zl-templates` (= `STORAGE_DIR/zl-templates`, đổi bằng `ZL_TEMPLATES_DIR`). Nhập trên máy Windows rồi đẩy lên (lần đầu và mỗi khi crawler cập nhật mẫu):
+
+```powershell
+node --env-file=.env scripts/zl-import.mjs
+.\scripts\deploy-zl-templates.ps1                         # cùng tham số -Server / -Port như deploy.ps1
+```
+
+Script giải nén vào thư mục mới rồi đổi tên nên khách đang xem không gặp mẫu dở; không cần build lại. Mẫu chưa nhập thì thiệp dùng mẫu đó trả 503 và tạo/lưu thiệp báo “chưa được nhập trên máy chủ”.

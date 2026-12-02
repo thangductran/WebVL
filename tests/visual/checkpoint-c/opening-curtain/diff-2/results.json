@@ -1,0 +1,132 @@
+{
+  "changed": 2,
+  "total": 18,
+  "rows": [
+    {
+      "file": "1280x800-1-closed.png",
+      "size": "1280x800",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "1280x800-2-open.png",
+      "size": "1280x800",
+      "diffPixels": 12705,
+      "diffPixelsOver8": 0,
+      "pct": 1.2407
+    },
+    {
+      "file": "1280x800-3-full.png",
+      "size": "1280x5051",
+      "diffPixels": 43553,
+      "diffPixelsOver8": 0,
+      "pct": 0.6736
+    },
+    {
+      "file": "1440x900-1-closed.png",
+      "size": "1440x900",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "1440x900-2-open.png",
+      "size": "1440x900",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "1440x900-3-full.png",
+      "size": "1440x5051",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "1920x1080-1-closed.png",
+      "size": "1920x1080",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "1920x1080-2-open.png",
+      "size": "1920x1080",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "1920x1080-3-full.png",
+      "size": "1920x5051",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "360x800-1-closed.png",
+      "size": "360x800",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "360x800-2-open.png",
+      "size": "360x800",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "360x800-3-full.png",
+      "size": "360x4920",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "375x812-1-closed.png",
+      "size": "375x812",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "375x812-2-open.png",
+      "size": "375x812",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "375x812-3-full.png",
+      "size": "375x4952",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "390x844-1-closed.png",
+      "size": "390x844",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "390x844-2-open.png",
+      "size": "390x844",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    },
+    {
+      "file": "390x844-3-full.png",
+      "size": "390x4985",
+      "diffPixels": 0,
+      "diffPixelsOver8": 0,
+      "pct": 0
+    }
+  ]
+}

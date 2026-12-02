@@ -3,17 +3,23 @@
 #   .\scripts\deploy.ps1
 #   .\scripts\deploy.ps1 -Server root@may-chu-khac -Port 22
 param(
-  [string]$Server = "root@vn-hn.cloudcode.io.vn",
-  [int]$Port = 30474
+  [string]$Server = "root@103.179.190.74",
+  [int]$Port = 22
 )
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
 $archive = "webvl-src.tar.gz"
-Write-Host "==> Đóng gói mã nguồn"
+# Chỉ đóng gói những gì cần để build (danh sách cho phép). Mọi thứ khác trong thư mục dự án – dữ liệu,
+# bản ghi hình, ảnh gốc, tài liệu tham khảo bên ngoài (vd. chungdoi_templates/) – không bao giờ rời máy.
+$include = @(
+  "Dockerfile", ".dockerignore", "package.json", "package-lock.json", "next.config.ts", "postcss.config.mjs",
+  "tsconfig.json", "next-env.d.ts", "prisma/schema.prisma", "prisma/seed.mjs", "public", "scripts", "src", "templates"
+) | Where-Object { Test-Path $_ }
+
+Write-Host "==> Đóng gói mã nguồn: $($include -join ', ')"
 Remove-Item $archive -ErrorAction SilentlyContinue
-tar -czf $archive --exclude=node_modules --exclude=.next --exclude=.env --exclude=storage --exclude=prisma/dev.db `
-  --exclude="Ngọc Xinh Studio" --exclude=*.mp4 --exclude=*.tar.gz --exclude=tsconfig.tsbuildinfo --exclude=.idea .
+tar -czf $archive @include
 if ($LASTEXITCODE) { throw "Đóng gói thất bại" }
 
 Write-Host "==> Chép lên $Server"

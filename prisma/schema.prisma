@@ -12,8 +12,10 @@ model User {
   email        String   @unique
   name         String
   passwordHash String
-  /// VIEWER | ADMIN
+  /// VIEWER | STAFF | ADMIN – ADMIN toàn quyền; STAFF theo permissions
   role         String   @default("VIEWER")
+  /// Quyền của STAFF, cách nhau dấu phẩy: create, edit, delete, users (lib/permissions.ts)
+  permissions  String   @default("")
   createdAt    DateTime @default(now())
 }
 
@@ -29,12 +31,15 @@ model Album {
   source       String   @default("upload")
   /// "fb:<album id>" (Facebook) hoặc "import:<hạng mục>:<tên>" (npm run import) – dùng để không tạo trùng
   externalId   String?  @unique
+  /// Thứ tự trong hạng mục (admin kéo thả, 1..n); album mới = 0 → đứng đầu tới khi sắp xếp lại
+  position     Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   photos       Photo[]
 
   @@unique([category, slug])
   @@index([category, createdAt])
+  @@index([category, position])
 }
 
 model Photo {
@@ -56,8 +61,10 @@ model Photo {
 model Invitation {
   id            String   @id @default(cuid())
   slug          String   @unique
-  /// minimal | traditional | floral (lib/invitation.ts)
+  /// id mẫu trong lib/invitation.ts (TEMPLATES) hoặc "zl:<id>" = mẫu ZenLove (lib/zl, STORAGE_DIR/zl-templates)
   template      String   @default("minimal")
+  /// Chỉ mẫu ZenLove – JSON chữ/ảnh admin sửa trên thiệp: { slots, media, images } (lib/zl/overrides.ts)
+  templateData  String   @default("{}")
   /// Màu nhấn tuỳ chỉnh (#rrggbb); null = màu mặc định của mẫu
   accent        String?
   published     Boolean  @default(false)
@@ -73,6 +80,9 @@ model Invitation {
   albumId       String   @unique
   /// Tên file nhạc trong STORAGE_DIR/music
   musicFile     String?
+  /// Ảnh mã QR ngân hàng nhà trai / nhà gái (tên file trong STORAGE_DIR/qr) – hiện ở mục mừng cưới của thiệp
+  giftQrGroom   String?
+  giftQrBride   String?
   rsvpEnabled   Boolean  @default(true)
   wishesEnabled Boolean  @default(true)
   /// Hiệu ứng rơi (cánh hoa / lá / kim tuyến / tim) trên thiệp

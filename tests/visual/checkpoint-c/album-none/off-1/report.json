@@ -1,0 +1,114 @@
+{
+  "base": "http://localhost:3136",
+  "slug": "minh-quan-thu-ha-2",
+  "shots": [
+    "1440x900",
+    "390x844"
+  ],
+  "errors": [],
+  "blocked": 2,
+  "dom": {
+    "1440x900": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 480,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 496,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1300,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 666,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sổ lời chúc",
+          "height": 613,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 3870,
+      "sumOfSections": 3870,
+      "overflowX": false,
+      "hasLayoutProp": false
+    },
+    "390x844": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 480,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 544,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1253,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 686,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sổ lời chúc",
+          "height": 613,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 3891,
+      "sumOfSections": 3891,
+      "overflowX": false,
+      "hasLayoutProp": false
+    }
+  }
+}

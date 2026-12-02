@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 import { PageTransition } from "@/components/site/page-transition";
 import { UserNav, type NavUser } from "@/components/site/user-nav";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, type CoverSource } from "@/lib/categories";
 import { SITE } from "@/lib/site";
 import { CategoryPanel } from "./category-panel";
 import { IntroOverlay } from "./intro-overlay";
@@ -32,7 +32,7 @@ function useShouldPlayIntro() {
 const INTRO_DELAY = 2.9;
 const STAGGER = 0.15;
 
-export function CategoryGate({ user, withCover }: { user: NavUser | null; withCover: string[] }) {
+export function CategoryGate({ user, covers }: { user: NavUser | null; covers: Record<string, CoverSource | null> }) {
   const withIntro = useShouldPlayIntro();
   const base = withIntro ? INTRO_DELAY : 0.1;
   const contact = [SITE.address, SITE.hotline && `Hotline: ${SITE.hotline}`].filter(Boolean).join("  •  ");
@@ -58,7 +58,7 @@ export function CategoryGate({ user, withCover }: { user: NavUser | null; withCo
         {/* Mobile xếp chồng · tablet/desktop 3 cột dọc; gap-px trên nền line tạo đường kẻ mảnh */}
         <nav aria-label="Hạng mục" className="panel-nav flex flex-1 flex-col gap-px bg-line md:flex-row">
           {CATEGORIES.map((c, i) => (
-            <CategoryPanel key={c.slug} category={c} hasCover={withCover.includes(c.slug)} delay={base + i * STAGGER} />
+            <CategoryPanel key={c.slug} category={c} cover={covers[c.slug] ?? null} delay={base + i * STAGGER} />
           ))}
         </nav>
 

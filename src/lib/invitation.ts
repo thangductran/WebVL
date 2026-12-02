@@ -1,5 +1,6 @@
 // Dùng được ở cả client và server: kiểu dữ liệu, mẫu thiệp, xử lý ngày giờ, kiểm tra dữ liệu nhập.
 import type { PhotoView } from "./photo-urls";
+import { isZlTemplate } from "./zl/overrides";
 
 /** Phong cách = bố cục + hoạ tiết (components/invitation/families.tsx); mỗi phong cách có nhiều bảng màu. */
 export type Family =
@@ -272,6 +273,9 @@ export type InvitationEvent = {
   address: string;
   /** Link Google Maps tuỳ chọn; trống thì tạo từ địa chỉ */
   mapUrl: string;
+  /** Toạ độ chọn từ gợi ý địa chỉ (tuỳ chọn); mất khi sửa tay địa chỉ */
+  lat?: number;
+  lng?: number;
 };
 
 /** Nội dung admin chỉnh sửa (form) */
@@ -351,14 +355,29 @@ export function monthGrid(date: string) {
   return { year: p.y, month: p.m, day: p.d, cells };
 }
 
-export function mapsSearchUrl(e: Pick<InvitationEvent, "address" | "venue" | "mapUrl">) {
+type PlaceFields = Pick<InvitationEvent, "address" | "venue"> & Partial<Pick<InvitationEvent, "lat" | "lng">>;
+
+export function validCoords(lat: unknown, lng: unknown) {
+  return typeof lat === "number" && typeof lng === "number" && Number.isFinite(lat) && Number.isFinite(lng) &&
+    lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180
+    ? { lat, lng }
+    : null;
+}
+
+/** "lat,lng" nếu sự kiện có toạ độ hợp lệ, không thì "nơi tổ chức, địa chỉ" */
+export function mapsQuery(e: PlaceFields) {
+  const c = validCoords(e.lat, e.lng);
+  return c ? `${c.lat},${c.lng}` : [e.venue, e.address].filter(Boolean).join(", ");
+}
+
+export function mapsSearchUrl(e: PlaceFields & Pick<InvitationEvent, "mapUrl">) {
   if (/^https?:\/\//i.test(e.mapUrl)) return e.mapUrl;
-  const query = [e.venue, e.address].filter(Boolean).join(", ");
+  const query = mapsQuery(e);
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export function mapsEmbedUrl(e: Pick<InvitationEvent, "address" | "venue">) {
-  const query = [e.venue, e.address].filter(Boolean).join(", ");
+export function mapsEmbedUrl(e: PlaceFields) {
+  const query = mapsQuery(e);
   return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`;
 }
 
@@ -389,6 +408,7 @@ export function parseContent(raw: unknown): { ok: true; value: InvitationContent
   const rawEvents = Array.isArray(r.events) ? r.events.slice(0, MAX_EVENTS) : [];
   const events: InvitationEvent[] = rawEvents.map((e) => {
     const x = (e ?? {}) as Record<string, unknown>;
+    const coords = validCoords(x.lat, x.lng);
     return {
       title: str(x.title, 60),
       date: parseDate(str(x.date, 10)) ? str(x.date, 10) : "",
@@ -397,6 +417,7 @@ export function parseContent(raw: unknown): { ok: true; value: InvitationContent
       venue: str(x.venue, 120),
       address: str(x.address, 200),
       mapUrl: /^https?:\/\//i.test(str(x.mapUrl, 500)) ? str(x.mapUrl, 500) : "",
+      ...(coords ? coords : {}),
     };
   });
   if (events.some((e) => !e.title || !e.date)) return { ok: false, error: "Mỗi sự kiện cần có tên và ngày." };
@@ -404,7 +425,8 @@ export function parseContent(raw: unknown): { ok: true; value: InvitationContent
   return {
     ok: true,
     value: {
-      template: getTemplate(str(r.template, 20)).id,
+      // Mẫu ZenLove ("zl:<id>"): chỉ kiểm tra định dạng ở đây, server action kiểm tra mẫu có thật
+      template: isZlTemplate(str(r.template, 80)) ? str(r.template, 80) : getTemplate(str(r.template, 20)).id,
       accent,
       groomName,
       brideName,

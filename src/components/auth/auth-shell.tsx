@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, getCategory } from "@/lib/categories";
 
 type Props = { title: string; subtitle: string; footer: React.ReactNode; children: React.ReactNode };
 
@@ -9,7 +9,7 @@ export function AuthShell({ title, subtitle, footer, children }: Props) {
   return (
     <main className="grid min-h-dvh lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-surface lg:block">
-        <Image src={CATEGORIES[1].cover} alt="" fill priority sizes="50vw" className="object-cover" />
+        <Image src={(getCategory("make-up") ?? CATEGORIES[0]).cover} alt="" fill priority sizes="50vw" className="object-cover" />
         <span aria-hidden className="absolute inset-0 bg-linear-to-t from-shade/40 to-transparent" />
       </div>
 

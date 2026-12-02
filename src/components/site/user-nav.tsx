@@ -4,15 +4,18 @@ import { SITE } from "@/lib/site";
 
 export type NavUser = { name: string; role: string };
 
+/** ADMIN và STAFF đều vào được khu quản trị. */
+export const isStaffRole = (role: string | undefined) => role === "ADMIN" || role === "STAFF";
+
 type Props = {
   user: NavUser | null;
   /** Nav nằm trên ảnh (trang chủ) → chữ ngà; mặc định nằm trên nền sáng. */
   onPhoto?: boolean;
 };
 
-/** Người xem không cần tài khoản; chỉ admin đăng nhập (qua /admin). */
+/** Người xem không cần tài khoản; chỉ admin / nhân viên đăng nhập (qua /admin). */
 export function UserNav({ user, onPhoto = false }: Props) {
-  const isAdmin = user?.role === "ADMIN";
+  const isAdmin = isStaffRole(user?.role);
   const hover = onPhoto ? "hover:text-gold-soft" : "hover:text-gold";
   const link = `transition-colors duration-300 ${hover}`;
   const box = `border px-4 py-2 transition-colors duration-300 ${

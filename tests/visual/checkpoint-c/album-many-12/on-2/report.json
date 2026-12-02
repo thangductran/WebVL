@@ -1,0 +1,128 @@
+{
+  "base": "http://localhost:3137",
+  "slug": "minh-quan-thu-ha-2",
+  "shots": [
+    "1440x900",
+    "390x844"
+  ],
+  "errors": [],
+  "blocked": 2,
+  "dom": {
+    "1440x900": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 496,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1300,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Khoảnh khắc của chúng mình",
+          "height": 2837,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 666,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sổ lời chúc",
+          "height": 613,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 7011,
+      "sumOfSections": 7011,
+      "overflowX": false,
+      "hasLayoutProp": true
+    },
+    "390x844": {
+      "sections": [
+        {
+          "tag": "header",
+          "title": "",
+          "height": 784,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Lễ thành hôn",
+          "height": 544,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sự kiện cưới",
+          "height": 1253,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Khoảnh khắc của chúng mình",
+          "height": 2375,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Xác nhận tham dự",
+          "height": 686,
+          "empty": false
+        },
+        {
+          "tag": "section",
+          "title": "Sổ lời chúc",
+          "height": 613,
+          "empty": false
+        },
+        {
+          "tag": "footer",
+          "title": "",
+          "height": 315,
+          "empty": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "articleHeight": 6570,
+      "sumOfSections": 6570,
+      "overflowX": false,
+      "hasLayoutProp": true
+    }
+  }
+}

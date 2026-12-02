@@ -16,3 +16,15 @@ storage
 *.mp4
 *.tar.gz
 Ngọc Xinh Studio/
+
+# Dữ liệu tham khảo bên ngoài – không commit, không deploy; Tailwind cũng bỏ qua thư mục bị gitignore
+chungdoi_templates/
+# Crawler mẫu ZenLove (~1,4 GB) – nhập vào STORAGE_DIR/zl-templates bằng scripts/zl-import.mjs
+template/
+
+# Ảnh chụp so sánh giao diện – sinh lại được bằng tests/visual/*.cjs, không commit
+tests/visual/baseline/
+tests/visual/current/
+tests/visual/diff/
+tests/visual/library/
+tests/visual/library-regression/

@@ -1,0 +1,85 @@
+/* Thư viện mẫu mới – mọi quy tắc nằm dưới lớp gốc .tl-<id> (đặt trên thẻ article .inv-stage) → không rò sang mẫu khác.
+   Màu lấy từ biến --inv-* do vỏ InvitationView đặt. Chỉ transform/opacity cho chuyển động. */
+
+/* ---------- Nhãn chữ nhỏ – mỗi mẫu một giọng ---------- */
+.tl-atelier .tl-label {
+  font-family: var(--font-be-vietnam), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+.tl-maison-fleur .tl-label {
+  font-family: var(--font-cormorant), serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+.tl-crimson .tl-label {
+  font-family: var(--font-be-vietnam), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.tl-verdant .tl-label {
+  font-family: var(--font-be-vietnam), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* ---------- Đếm ngược (module dùng chung) – trình bày theo mẫu ---------- */
+.tl-atelier .tl-countdown .grid { text-align: left; }
+.tl-atelier .tl-countdown .grid p:first-child { font-size: 2.75rem; font-weight: 300; }
+
+.tl-crimson .tl-countdown { color: var(--inv-on-deep); }
+.tl-crimson .tl-countdown .label { color: var(--inv-gold); }
+.tl-crimson .tl-countdown .grid p:first-child { font-size: 2.5rem; }
+
+.tl-still .tl-countdown .grid { text-align: left; }
+.tl-still .tl-countdown .grid p:first-child {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 2rem;
+}
+.tl-still .tl-countdown .label {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Chuyển động riêng ---------- */
+@keyframes tl-sway {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(2.5deg); }
+}
+@keyframes tl-rise {
+  from { opacity: 0; transform: translate3d(0, 28%, 0); }
+  to { opacity: 1; transform: none; }
+}
+.tl-maison-fleur .tl-sway,
+.tl-verdant .tl-sway {
+  transform-origin: 50% 100%;
+  animation: tl-sway 6.5s ease-in-out infinite alternate;
+}
+.tl-crimson .tl-rise { opacity: 0; }
+.tl-crimson.is-open .tl-rise { animation: tl-rise 1.4s var(--ease-lux) 0.45s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-maison-fleur .tl-sway,
+  .tl-verdant .tl-sway,
+  .tl-crimson.is-open .tl-rise { animation: none !important; }
+  .tl-crimson .tl-rise { opacity: 1 !important; }
+}
+
+/* ---------- Album: lưới dùng chung (2 cột cho khung 480px) – mở rộng cột trên màn rộng ---------- */
+@media (min-width: 768px) {
+  .tl-album > .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .tl-atelier .tl-album > .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+}
+/* Still: lưới phẳng, khe 1px, không bo – ảnh là nhân vật chính */
+.tl-still .tl-album > .grid { gap: 1px; }
+@media (min-width: 768px) {
+  .tl-still .tl-album > .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
